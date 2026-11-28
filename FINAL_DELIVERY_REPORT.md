@@ -1,6 +1,6 @@
 # Final refinements — 0.5.1
 
-Publication audit follow-up: version 0.5.1 is approved for academic deployment. All 300 tests also passed in a fresh Python 3.13 Linux container. An institutional email was redacted from five current academic files; original development history is preserved locally and must not be pushed. Use the separate sanitized publication checkout and [audit procedure](docs/security/publication-audit.md). Remote URL/push authorization, actual Cloud hosting and Google Sites acceptance remain pending. No application feature code changed in this audit.
+Publication audit follow-up: version 0.5.1 is approved for academic deployment. All 300 tests also passed in a fresh Python 3.13 Linux container. An institutional email was redacted from five current academic files; original development history is preserved locally and must not be pushed. Use the separate sanitized publication checkout and [audit procedure](docs/security/publication-audit.md). Source publication succeeded at https://github.com/AJ-7-7/visaguard-ai on `main`; actual Cloud hosting and Google Sites acceptance remain pending. No application feature code changed in this audit.
 
 November 28, 2026. Implementation checkpoint: **e435f07**. The existing application is preserved. Visitor visa questions now retrieve the official application checklist, including DS-160 and required documents. Relevant B-1/B-2 guidance is appended locally; regression tests prove that different admission classes produce identical outbound Gemini requests. Conversational routing, typo tolerance, follow-ups and dated official citations remain.
 
@@ -12,12 +12,12 @@ Cloud preparation adds root-level server secrets, a public entry locked independ
 
 **Remaining deployment actions:**
 
-1. Authorize the GitHub destination/publication, then deploy `cloud_app.py` on Python 3.13 with the supplied server-secret template and actual HTTPS base URL. Review public Gemini eligibility, terms and quotas before enabling it.
+1. Source is published at https://github.com/AJ-7-7/visaguard-ai on `main`. Deploy `cloud_app.py` on Python 3.13 with the supplied server-secret template and actual HTTPS base URL. Review public Gemini eligibility, terms and quotas before enabling it.
 2. Review effective hosting controls: Community Cloud overrides local XSRF and telemetry settings. The prepared public entry is fictional-only, with private email operations excluded; it is not a production service for sensitive records.
 3. Run the prepared smoke checks against the actual HTTPS URL and published Google Sites embed, including mobile/cookies, session isolation and deletion. Local Linux regression now passes; actual Cloud execution and Google Sites framing have not been validated here.
 4. Keep scheduled delivery disabled until encrypted PostgreSQL, independent key storage, retention/deletion and an operating worker have been validated. Immediate email acceptance/receipt does not satisfy that gate.
 
-No remote repository, deployment or publication was performed. No new provider or background architecture was added.
+GitHub source publication is now complete. Application deployment and Google Sites publication remain pending. No new provider or background architecture was added.
 
 ## Historical Phase 5 acceptance — 0.5.0
 

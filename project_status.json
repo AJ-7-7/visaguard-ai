@@ -2,7 +2,7 @@
   "product": "VisaGuard AI",
   "version": "0.5.1",
   "updated_on": "2026-11-28",
-  "status": "final_refinements_tested_cloud_prepared_not_deployed_scheduling_inactive",
+  "status": "version051_source_published_cloud_deployment_pending",
   "publicly_deployed": false,
   "publication_audit": {
     "academic_deployment_approved": true,
@@ -13,11 +13,13 @@
     "original_history_preserved": true,
     "sanitized_snapshot": ".runtime/publication-0.5.1",
     "publication_branch": "main",
-    "remote_configured": false,
-    "pushed": false,
+    "remote_configured": true,
+    "pushed": true,
     "linux_python313_tests_passed": 300,
     "runtime_pins_linux_resolved_unchanged": 62,
-    "next_action": "Obtain exact authorized GitHub visaguard-ai URL and permission to push the sanitized snapshot"
+    "next_action": "Deploy cloud_app.py from main using Python 3.13 and the server-secret template; validate actual HTTPS and Google Sites",
+    "repository_url": "https://github.com/AJ-7-7/visaguard-ai",
+    "anonymous_access_verified": true
   },
   "deployment": {
     "entry_point": "cloud_app.py",
@@ -125,7 +127,7 @@
   "implementation_checkpoint": "e435f07",
   "git_history_command": "git log --oneline -4",
   "launch_command": ".\\.venv\\Scripts\\python.exe -m streamlit run app.py --server.address=127.0.0.1",
-  "next_action": "Authorize publication, configure cloud secrets/base URL, review host controls and run HTTPS/Google Sites smoke; scheduling requires separately validated storage and worker",
+  "next_action": "Deploy published main/cloud_app.py on Streamlit; configure server secrets and verify HTTPS/Google Sites. Scheduling remains inactive.",
   "external_actions": [
     "resend_sender_and_domain_review",
     "TLS_data_database_and_independent_key_lifecycle",
@@ -151,5 +153,7 @@
     "actual_https_and_google_sites_not_verified",
     "cloud_platform_overrides_local_XSRF_and_telemetry_settings"
   ],
-  "sms_enabled": false
+  "sms_enabled": false,
+  "source_published": true,
+  "github_repository_url": "https://github.com/AJ-7-7/visaguard-ai"
 }

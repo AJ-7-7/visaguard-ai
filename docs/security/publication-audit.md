@@ -1,12 +1,12 @@
 # Version 0.5.1 publication audit
 
-November 28, 2026. Academic prototype deployment is approved; remote publication still requires the exact GitHub URL and explicit push authorization. No feature code, provider or architecture changed during this audit.
+November 28, 2026. Academic prototype deployment is approved. The owner explicitly authorized creating and publishing the public personal repository; source publication succeeded at [AJ-7-7/visaguard-ai](https://github.com/AJ-7-7/visaguard-ai), branch `main`. No feature code, provider or architecture changed during this audit.
 
 ## Publication decision
 
 The original development history must not be pushed. One institutional instructor email appeared in five academic/assignment documents and historical revisions. The current documents replace it with a private-contact instruction. Original commits and files were preserved; no history was rewritten and no existing file was deleted.
 
-A separate sanitized source checkout is prepared locally at `.runtime/publication-0.5.1`, with a fresh `main` publication branch and reserved example author identity. It contains the reviewed source, tests, synthetic assets and documentation, without the original `.git` directory, local `.env`, populated secrets, runtime files or personal contact history. This is the proposed source for the authorized GitHub repository named `visaguard-ai`. It is not a deployment or a remote repository.
+A separate sanitized source checkout is prepared locally at `.runtime/publication-0.5.1`, with a fresh `main` publication branch and reserved example author identity. It contains the reviewed source, tests, synthetic assets and documentation, without the original `.git` directory, local `.env`, populated secrets, runtime files or personal contact history. This is the source published to the authorized GitHub repository named `visaguard-ai`. Origin points to `https://github.com/AJ-7-7/visaguard-ai.git` in this separate checkout only. Anonymous API access, public visibility, requested description, default `main` branch and the initial pushed commit were verified. This is source publication, not application deployment.
 
 ## Checks and evidence
 
@@ -26,10 +26,10 @@ Detection and OCR are evidence-based checks, not an independent guarantee that a
 
 ## Authorized publication procedure
 
-1. Obtain the exact GitHub URL for the user's `visaguard-ai` repository and permission to publish the sanitized snapshot. Do not create a remote repository or configure a remote before that instruction.
+1. Authorization received: create a public `visaguard-ai` repository under the existing authenticated personal account. Completed using local Git Credential Manager authentication for `AJ-7-7`; no credential values were printed.
 2. Recheck the snapshot's clean status and credential/contact audit. Inspect the destination's branches before pushing. If it already contains history, preserve it and resolve the publishing approach without force-pushing.
 3. Configure `origin` in the separate publication checkout only. Push its reviewed `main` branch normally. Never push from the original development checkout, use `--mirror`, or force-push.
-4. Confirm the published commit and branch. Report publication separately from deployment.
+4. Confirm the published commit and branch. The initial reviewed snapshot `f81283a` was pushed successfully to `main`; subsequent documentation-only commits record publication. Deployment remains pending.
 
 ## Streamlit steps after publication
 
@@ -41,4 +41,4 @@ Detection and OCR are evidence-based checks, not an independent guarantee that a
 6. Deploy and run the HTTPS, session-isolation, mobile, navigation and deletion smoke checks in [the deployment guide](../deployment/streamlit-cloud.md). Test actual public Gemini only after its approval. Embed the verified URL with `?embed=true` in Google Sites and test both the published iframe and direct-app link.
 7. Keep continuous reminders inactive. A successful one-off email does not validate encrypted PostgreSQL, independent key lifecycle, retention or a running worker.
 
-Official references checked November 28, 2026: [Community Cloud deployment](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy), [dependencies](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies), [platform limitations](https://docs.streamlit.io/deploy/streamlit-community-cloud/status). Actual Streamlit/Google Sites publication and HTTPS acceptance remain pending.
+Official references checked November 28, 2026: [Community Cloud deployment](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy), [dependencies](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/app-dependencies), [platform limitations](https://docs.streamlit.io/deploy/streamlit-community-cloud/status). Actual Streamlit/Google Sites deployment and HTTPS acceptance remain pending.

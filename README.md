@@ -1,6 +1,6 @@
 # VisaGuard AI — 0.5.1
 
-Publication preparation: use only the sanitized source snapshot described in the [publication audit](docs/security/publication-audit.md). Original development history contains a redacted instructor contact and must remain local. Publication awaits the authorized GitHub URL and explicit push approval.
+Published source: [AJ-7-7/visaguard-ai](https://github.com/AJ-7-7/visaguard-ai), branch `main`, version 0.5.1. Deploy only `cloud_app.py`. Original development history is preserved locally; the public repository contains the audited, sanitized publication history. See the [publication audit](docs/security/publication-audit.md). Streamlit hosting remains pending.
 
 Current Phase 5: normal `app.py` starts with blank manual dates and runs privately at http://127.0.0.1:8501. Use `scripts/classroom_demo.py` for a separate fictional classroom demonstration. Date editing, all ten requested chat messages, live Gemini through the UI, and one authorized email verification/reminder were tested. See [current report](FINAL_DELIVERY_REPORT.md).
 

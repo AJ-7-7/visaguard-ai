@@ -1,6 +1,6 @@
 # Local and Streamlit Community Cloud deployment
 
-Prepared November 28, 2026. Local direct/iframe rehearsals passed; no repository push, HTTPS deployment or Google Sites publication has been performed.
+Updated November 28, 2026. Reviewed source is published at https://github.com/AJ-7-7/visaguard-ai on `main`. Local direct/iframe rehearsals passed; HTTPS application deployment and Google Sites publication remain pending.
 
 ## Local execution
 
@@ -14,7 +14,7 @@ The existing `scripts/run_private_app.py --authorize-send --authorize-cost --por
 
 ## Community Cloud setup
 
-1. Authorize publication of the reviewed source snapshot to the chosen GitHub `visaguard-ai` repository. **Do not push the original development history:** the publication audit found an instructor email in older academic documents. A separate sanitized snapshot is prepared under `.runtime/publication-0.5.1`, preserving the original history locally. See [the publication audit](../security/publication-audit.md). Do not commit `.env`, populated `.streamlit/secrets.toml`, `.runtime`, real contacts or credentials. No remote repository was created by this work.
+1. The reviewed source snapshot is published at [AJ-7-7/visaguard-ai](https://github.com/AJ-7-7/visaguard-ai), branch `main`. **Do not push the original development history:** the publication audit found an instructor email in older academic documents. A separate sanitized snapshot is prepared under `.runtime/publication-0.5.1`, preserving the original history locally. See [the publication audit](../security/publication-audit.md). Do not commit `.env`, populated `.streamlit/secrets.toml`, `.runtime`, real contacts or credentials. The public GitHub repository was created using the owner’s existing local Git authentication.
 2. In Community Cloud select **cloud_app.py**, the desired branch and Python **3.13**. Use the pinned `requirements.txt`. The public entry runs the same UI and pins public mode on the server. It starts with blank manual fictional dates; no scenario is loaded. It does not expose operator email inputs or sends, even if private/live flags are accidentally copied.
 3. In Advanced settings → Secrets, use the root-level keys in [the safe template](../../deployment/secrets.example.toml). Set `PUBLIC_APP_BASE_URL` to the actual `https://YOUR-APP.streamlit.app` origin. Do not upload the local `.env`. Leave private-email, live-send, spending, scheduling and SMS flags false. Do not copy operator recipient hashes, Resend keys or database credentials into the public preview.
 4. For public Gemini use, privately add its API key and confirm free-tier/project eligibility, terms and the intended audience. Only then set `GEMINI_FREE_TIER_CONFIRMED`, `GEMINI_TERMS_ELIGIBLE` and `GEMINI_PUBLIC_AUDIENCE_APPROVED` to true. Otherwise the app uses cited local summaries. The public rate limit remains five generation attempts per minute per process; review provider quotas for the intended audience.
