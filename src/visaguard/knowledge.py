@@ -1,0 +1,177 @@
+"""Curated public retrieval, with fail-closed source and outbound boundaries."""
+
+import json
+import re
+from dataclasses import dataclass
+from datetime import date
+from difflib import get_close_matches
+from pathlib import Path
+from typing import Protocol
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parents[2]
+HOSTS = {
+    "travel.state.gov",
+    "i94.cbp.dhs.gov",
+    "www.uscis.gov",
+    "www.help.cbp.gov",
+    "www.cbp.gov",
+    "www.dhs.gov",
+    "www.govinfo.gov",
+}
+NOTICE = "Educational information, not legal advice. Verify your own official records."
+
+
+@dataclass(frozen=True)
+class Answer:
+    text: str
+    sources: tuple[dict, ...]
+    mode: str = "Offline public knowledge retrieval — no generative AI"
+
+
+class ExplanationProvider(Protocol):
+    """Provider seam accepts only selected public facts, never a user/session object."""
+
+    def explain(self, public_sources: tuple[dict, ...]) -> str: ...
+
+
+class OfflineProvider:
+    def explain(self, public_sources: tuple[dict, ...]) -> str:
+        return "\n\n".join(source["summary"] for source in public_sources)
+
+
+class ExternalProvider:
+    def explain(self, public_sources: tuple[dict, ...]) -> str:
+        raise PermissionError(
+            "External AI is disabled until provider privacy controls are approved."
+        )
+
+
+def load_sources(path: Path | None = None) -> list[dict]:
+    sources = json.loads((path or ROOT / "knowledge/sources/policies.json").read_text("utf-8"))
+    ids = set()
+    for source in sources:
+        parsed = urlparse(source["url"])
+        if (
+            parsed.scheme != "https"
+            or parsed.hostname not in HOSTS
+            or parsed.username
+            or parsed.password
+            or parsed.port not in {None, 443}
+        ):
+            raise ValueError("Knowledge source is outside the official allowlist.")
+        if source["id"] in ids or source["review_status"] not in {"verified", "partial"}:
+            raise ValueError("Invalid source inventory.")
+        date.fromisoformat(source["reviewed_on"])
+        ids.add(source["id"])
+    return sources
+
+
+def review_label(source: dict, today: date) -> str:
+    age = (today - date.fromisoformat(source["reviewed_on"])).days
+    if age < 0 or age > 30:
+        return "STALE — verify the official source before relying on this snapshot"
+    return (
+        "Partial source access" if source["review_status"] == "partial" else "Source body reviewed"
+    )
+
+
+def public_question(question: str) -> str | None:
+    """Closed public vocabulary: no arbitrary names, numbers or unknown tokens leave.
+
+    Preserve question order, negation and qualifiers for the model's interpretation.
+    Generic typo correction is local; a failed privacy check never falls back to raw text.
+    """
+    normalized = re.sub(r"\bi[ -]?94\b", "i94", question.lower())
+    if len(question) > 1000 or re.search(
+        r"@|\d|[^a-z\s?!.,'’;-]", normalized.replace("i94", "record")
+    ):
+        return None
+    if re.search(
+        r"\b(?:name|named|passport|number|address|born|birthday|phone|nationality|religion|ignore|secret|system|prompt)\b",
+        normalized,
+    ):
+        return None
+    corpus = " ".join(
+        s["title"] + " " + s["summary"] + " " + " ".join(s["topics"]) for s in load_sources()
+    )
+    vocabulary = set(re.findall(r"[a-z]+", corpus.lower())) | set(
+        (
+            "i94 hello hi can could would should may must will do does did am is are was "
+            "were be been i im i'm me my you your we our it its this that these those a "
+            "an the of for at by with without in on to from and or but not no if so what "
+            "why when where how which who many much more less longer long short while "
+            "here there america usa us explain tell please want need help about work "
+            "working employed study studying tourist extend extension return staying "
+            "allowed permitted eligible consequences happen happens mean means difference"
+            " between before after still only even just legally law legal"
+        ).split()
+    )
+    output = []
+    for word in re.findall(r"i94|[a-z]+(?:'[a-z]+)?", normalized):
+        if word in vocabulary:
+            output.append(word)
+        else:
+            candidates = get_close_matches(word, sorted(vocabulary), n=2, cutoff=0.75)
+            if not candidates or (len(candidates) > 1 and len(word) < 5):
+                return None
+            output.append(candidates[0])
+    return " ".join(output) if output else None
+
+
+def retrieve(question: str, today: date, classification: str = "B-2") -> Answer:
+    if len(question) > 1000:
+        return Answer("Please ask a shorter question about public visitor guidance. " + NOTICE, ())
+    # No prompt is persisted, forwarded or logged. Reject likely identifiers and attempts
+    # to turn education into access, instructions, legal adjudication or personalized prediction.
+    blocked = r"@|\d{5,}|passport|social security|ignore|system prompt|secret|database|other user"
+    risk = r"evad|deport|guarantee|am i legal|am i illegal|nationality|religion|enforcement risk"
+    if re.search(blocked + "|" + risk, question, re.I):
+        return Answer(
+            "Do not enter identifiers or private records. I can explain public visitor "
+            "guidance, but cannot access records, predict enforcement, or decide a case. " + NOTICE,
+            (),
+        )
+    if classification not in {"B-1", "B-2"}:
+        return Answer("This release supports B-1 and B-2 admissions only. " + NOTICE, ())
+    normalized = public_question(question) or re.sub(r"i[ -]?94", "i94", question.lower())
+    aliases = {
+        "tourist": "tourism visitor",
+        "visiting": "visitor",
+        "longer": "overstay consequences",
+        "leaving": "departure",
+        "leave": "departure",
+        "bonds": "bond",
+        "rules": "restrictions",
+        "extend": "extension",
+        "staying": "stay",
+    }
+    words = re.findall(r"[a-z0-9]+", normalized)
+    sources = load_sources()
+    vocabulary = {topic for source in sources for topic in source["topics"]}
+    tokens = set(words)
+    for word in words:
+        tokens.update(aliases.get(word, "").split())
+        if len(word) >= 3 and word not in vocabulary:
+            tokens.update(get_close_matches(word, sorted(vocabulary), n=1, cutoff=0.75))
+    ranked = sorted(
+        ((len(tokens & set(s["topics"])), s) for s in sources),
+        key=lambda item: item[0],
+        reverse=True,
+    )
+    selected = tuple(source for score, source in ranked[:2] if score > 0)
+    if not selected:
+        return Answer(
+            "The curated sources do not answer that question reliably. "
+            "Try visa validity, visitor work, study, extensions or bond conditions. "
+            "For a personal case, consult official resources or qualified help. " + NOTICE,
+            (),
+        )
+    paragraphs = []
+    for source in selected:
+        paragraphs.append(
+            f"{source['summary']}\n\n{source['limitations']}\n\n"
+            f"[{source['agency']} — {source['title']}]({source['url']})\n\n"
+            f"{review_label(source, today)} · reviewed {source['reviewed_on']}"
+        )
+    return Answer("\n\n".join(paragraphs) + "\n\n" + NOTICE, selected)

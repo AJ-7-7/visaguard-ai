@@ -1,0 +1,160 @@
+{\rtf1\ansi\deff0{\fonttbl{\f0 Calibri;}}\paperw12240\paperh15840\margl1080\margr1080\margt1080\margb1080\widowctrl\f0\fs22
+\pard\sb0\sa240\keepn\b\fs44 VisaGuard AI Planning Worksheet\b0\fs22\par
+\pard\sa140\sl276\slmult1 UNIV 182 AI Tool Development Pitch | George Mason University | Due December 2, 2026\par
+\pard\sa140\sl276\slmult1 We propose VisaGuard AI, a privacy-focused assistant that helps visitors understand the admission information they need to check, track a confirmed date, and prepare for departure. This worksheet explains the problem, evidence, design and safeguards for a classroom prototype using entirely fictional information. The team must complete the member fields and share the finished worksheet with the instructor before the deadline.\par
+\pard\sb240\sa160\keepn\b\fs30 Section 1 Team Name Members and Norming\b0\fs22\par
+\pard\sa140\sl276\slmult1 Team name: VisaGuard Team\par
+\pard\sa140\sl276\slmult1 Proposed tool: VisaGuard AI\par
+\pard\sa140\sl276\slmult1 Mission: Help international visitors and their families understand admission requirements, avoid preventable deadline mistakes, and retain control of their information.\par
+\pard\sb160\sa80\b [Member 1 name]\b0\par
+\pard\sa80\b Main responsibility\b0 : Problem research and source review\par
+\pard\sa80\b Review responsibility\b0 : Check explanations against official sources\par
+\pard\sb160\sa80\b [Member 2 name]\b0\par
+\pard\sa80\b Main responsibility\b0 : Prototype and deterministic deadline engine\par
+\pard\sa80\b Review responsibility\b0 : Review test evidence with the team\par
+\pard\sb160\sa80\b [Member 3 name]\b0\par
+\pard\sa80\b Main responsibility\b0 : Privacy, security and responsible AI\par
+\pard\sa80\b Review responsibility\b0 : Review data flows and deletion behavior\par
+\pard\sb160\sa80\b [Member 4 name]\b0\par
+\pard\sa80\b Main responsibility\b0 : Presentation, website and multimedia\par
+\pard\sa80\b Review responsibility\b0 : Check accessibility and factual accuracy\par
+\pard\sa140\sl276\slmult1 Adjust the rows to the actual team size. Each member owns a deliverable and reviews someone else's work. We will use a shared task list with an owner, next action and completion evidence, and rotate live demonstration practice so everyone understands the product. A member who encounters a blocker will raise it before the next checkpoint rather than silently letting another person absorb the work.\par
+\pard\sa140\sl276\slmult1 Collaboration: Keep source notes, the worksheet and presentation copy in a shared project folder; use Git for the prototype. Review changes involving legal explanations, data collection or deletion together. Test with fictional records only.\par
+\pard\sa140\sl276\slmult1 Communication outside class: Agree on [team communication channel] and [regular check-in time]. Post a short progress note before each check-in, discuss disagreements with reference to user needs and evidence, and record decisions. Share workload changes openly and credit each contribution.\par
+\pard\sb240\sa160\keepn\b\fs30 Section 2 Societal Problem and Scale\b0\fs22\par
+\pard\sa140\sl276\slmult1 International visitors and their families can struggle to distinguish a visa's validity from the period of stay recorded at admission. Language barriers, unfamiliar forms, multiple dates and limited access to affordable advice make this harder. A professor's account of a visitor staying 36 days rather than 30 and losing a reported $10,000 bond motivated this project; we treat that story as an unverified anecdote, not proof of a general trend. The State Department explains that the admission record, rather than the visa expiration date alone, determines the authorized stay. State Department visa expiration guidance (https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date.html).\par
+\pard\sa140\sl276\slmult1 This problem deserves attention without overstating what the product can solve. An official 2026 rule cites 269,382 FY2024 overstay events for B-1/B-2 air and sea visitors, excluding Mexico, Canada and Visa Waiver Program participants; the figure includes departed-late and suspected in-country cases. It does not measure accidental or preventable mistakes. Official rule citing DHS Table 5 (https://www.govinfo.gov/content/pkg/FR-2026-08-03/html/2026-15726.htm). Conventional Python code is best for exact date calculations. AI can add value by helping interpret document labels and explaining public guidance in plain language, but the user must confirm the relevant record. The prototype demonstrates that division of responsibility without paid AI services or real traveler information.\par
+\pard\sb240\sa160\keepn\b\fs30 Section 3 Target Users and Stakeholders\b0\fs22\par
+\pard\sa140\sl276\slmult1 Primary users: International visitors admitted in B-1 or B-2 status, including people traveling with a combined B-1/B-2 visa whose actual admission classification still needs to be checked. Families and trusted support people may help a visitor understand the instructions. The release does not decide eligibility, legal status or whether a particular bond applies.\par
+\pard\sa140\sl276\slmult1 Secondary stakeholders: Immigration professionals, community organizations, educators, government agencies publishing reliable information, and developers accountable for the application's accuracy and privacy. These stakeholders do not receive access to a traveler's records simply because they are interested in the product.\par
+\pard\sa140\sl276\slmult1 Daily friction: A visitor may need to find the right official portal, understand unfamiliar labels, compare records, plan travel across time zones, and distinguish a recommendation from a legal deadline. Small screens, limited English proficiency, uneven internet access and inaccessible information can increase that burden. A calendar download and readable explanations help, while draft translations and the limited admission scope remain accessibility gaps. The current release includes fourteen interface languages and Arabic/Urdu RTL; non-English safety messages fall back to English pending qualified review.\par
+\pard\sa140\sl276\slmult1 A day in the life: A fictional visitor opens the demo after a family member notices several dates on a travel document. The visitor chooses a fictional profile, processes its clearly labeled sample admission document, and confirms the extracted admit-until date. The dashboard displays that date separately from an earlier planning date. The visitor reads a cited explanation, downloads a calendar file, and previews a reminder. After self-reporting departure, the visitor confirms deletion and checks that the session and scheduled reminders are gone. No government system has verified the departure.\par
+\pard\sb240\sa160\keepn\b\fs30 Section 4 Digital Information and Data Trustworthiness\b0\fs22\par
+\pard\sa140\sl276\slmult1 Scores are our assessment of fitness for this task, not an official rating: 1 means weak evidence; 5 means a primary source suitable for its stated purpose. A high score does not remove the need to check dates, applicability or conflicts. The two linked tables cover the same information categories so that the audit remains readable.\par
+\pard\sb160\sa80\b A Admission class and dates\b0\par
+\pard\sa80\b Relevance and application role\b0 : Establish supported scope and calculate days from a user-confirmed record\par
+\pard\sa80\b Potential source\b0 : Latest applicable official admission record or authorization, supplied and confirmed by the user\par
+\pard\sa80\b Score and reason\b0 : 4: official record is authoritative evidence, but transcription, conflicts and applicability require human review\par
+\pard\sb160\sa80\b B Public visitor guidance\b0\par
+\pard\sa80\b Relevance and application role\b0 : Explain visa validity, activities, extensions and next steps\par
+\pard\sa80\b Potential source\b0 : CBP, Department of State and USCIS publications\par
+\pard\sa80\b Score and reason\b0 : 5 for agency guidance in its scope; not an individual legal determination\par
+\pard\sb160\sa80\b C Bond conditions\b0\par
+\pard\sa80\b Relevance and application role\b0 : Explain that a bond is conditional and individual instructions matter\par
+\pard\sa80\b Potential source\b0 : Current State Department guidance and the person's official bond instructions\par
+\pard\sa80\b Score and reason\b0 : 4: public policy is verifiable, but individual obligations cannot be inferred from it\par
+\pard\sb160\sa80\b D Reminder preferences\b0\par
+\pard\sa80\b Relevance and application role\b0 : Choose timing, language and time zone\par
+\pard\sa80\b Potential source\b0 : Explicit user selection; synthetic destinations in the prototype\par
+\pard\sa80\b Score and reason\b0 : 3: self-reported preferences can be mistaken and are not legal evidence\par
+\pard\sb160\sa80\b E Overstay counts\b0\par
+\pard\sa80\b Relevance and application role\b0 : Describe the scale of a recorded administrative issue\par
+\pard\sa80\b Potential source\b0 : DHS report as cited by an official Federal Register rule\par
+\pard\sa80\b Score and reason\b0 : 4: official aggregate source; indirect citation and restricted coverage limit interpretation\par
+\pard\sb160\sa80\b F Synthetic examples\b0\par
+\pard\sa80\b Relevance and application role\b0 : Demonstrate extraction, dates, reminders and deletion safely\par
+\pard\sa80\b Potential source\b0 : Project-created fictional profiles and documents\par
+\pard\sa80\b Score and reason\b0 : 5 for controlled testing; 1 as evidence of real-world prevalence or production safety\par
+\pard\sb160\sa80\b A\b0\par
+\pard\sa80\b Bias or missing groups\b0 : People with conflicting records, D/S or pending cases do not fit a simple countdown\par
+\pard\sa80\b Outdated information risk\b0 : A later official authorization can supersede an earlier record\par
+\pard\sa80\b Public availability and restricted information\b0 : The retrieval portal is public; personal records are restricted\par
+\pard\sa80\b Data access limits and safeguard\b0 : No government database integration or visa-number lookup; user checks official records independently\par
+\pard\sb160\sa80\b B\b0\par
+\pard\sa80\b Bias or missing groups\b0 : English-first sources and complex wording may exclude some users\par
+\pard\sa80\b Outdated information risk\b0 : Rules and agency pages can change\par
+\pard\sa80\b Public availability and restricted information\b0 : General guidance is public\par
+\pard\sa80\b Data access limits and safeguard\b0 : Curate official URLs, record review dates, flag stale content and avoid automated publication of legal interpretations\par
+\pard\sb160\sa80\b C\b0\par
+\pard\sa80\b Bias or missing groups\b0 : Nationality-based policy can invite profiling if copied into product logic\par
+\pard\sa80\b Outdated information risk\b0 : Country lists, amounts and terms may change rapidly\par
+\pard\sa80\b Public availability and restricted information\b0 : General policy is public; individual bond documents are private\par
+\pard\sa80\b Data access limits and safeguard\b0 : Do not collect nationality or automatically determine applicability; display individual verification action\par
+\pard\sb160\sa80\b D\b0\par
+\pard\sa80\b Bias or missing groups\b0 : Users without reliable email, devices or calendars may be underserved\par
+\pard\sa80\b Outdated information risk\b0 : Preferences or travel plans may change\par
+\pard\sa80\b Public availability and restricted information\b0 : Preferences and contact details are private\par
+\pard\sa80\b Data access limits and safeguard\b0 : Default to session-only operation; live sending requires explicit recipient/cost authorization and verification; the classroom default simulates reserved contacts\par
+\pard\sb160\sa80\b E\b0\par
+\pard\sa80\b Bias or missing groups\b0 : Published categories omit travelers and modes outside their denominator\par
+\pard\sa80\b Outdated information risk\b0 : Historical counts do not describe today's rate\par
+\pard\sa80\b Public availability and restricted information\b0 : Aggregate reports are public, though direct access may fail\par
+\pard\sa80\b Data access limits and safeguard\b0 : Do not treat counts as unique people or accidental cases; cite year, category and indirect access limitation\par
+\pard\sb160\sa80\b F\b0\par
+\pard\sa80\b Bias or missing groups\b0 : Examples cannot represent all languages, document layouts or circumstances\par
+\pard\sa80\b Outdated information risk\b0 : Samples can drift from current policy\par
+\pard\sa80\b Public availability and restricted information\b0 : Fictional fixtures may be public\par
+\pard\sa80\b Data access limits and safeguard\b0 : Mark every sample fictional and test unsupported/conflicting scenarios as well as successful ones\par
+\pard\sa140\sl276\slmult1 VisaGuard has no authorized connection to a restricted immigration database. A visa number alone cannot establish the latest applicable admission authorization, and the application neither asks for that identifier nor attempts to scrape government records. Users must independently retrieve and verify their admission information through official channels. The prototype uses fixed fictional documents and does not accept genuine admission PDFs.\par
+\pard\sa140\sl276\slmult1 Only the minimum confirmed dates, supported class, preferences and temporary reminder state are needed for the demonstration. Passport numbers, visa numbers, I-94 identifiers, dates of birth, addresses and complete travel histories are unnecessary. The public knowledge collection is separate from temporary traveler state. Source metadata and limitations are recorded in the research review (../research/source-review.md) and the public policy collection (../../knowledge/sources/policies.json).\par
+\pard\sb240\sa160\keepn\b\fs30 Section 5 Proposed AI Tasks Tools and System Architecture\b0\fs22\par
+\pard\sa140\sl276\slmult1 AI tasks: Local language processing selects public guidance by topic. The implemented Gemini SDK adapter can explain selected public facts when free-tier and audience eligibility are confirmed. Document labels are extracted locally for human review. None of these tasks gives AI authority to determine or change a deadline, infer nationality or access private records.\par
+\pard\sa140\sl276\slmult1 Current demonstration: Approved-PDF extraction supplies candidates for human confirmation. Five sections organize the consumer experience: Overview, My Stay, My Requirements, AI Assistant and Reminders. The real Google GenAI SDK adapter receives only locally selected public facts, never raw questions or documents; trusted source IDs produce citations. Free-tier and audience eligibility gates prevent unauthorized generation. With these gates unset, the current demo displays a labeled public-source summary. No chat history is retained. Fourteen locale resources include draft interface translations; English safety templates remain the approved fallback.\par
+\pard\sa140\sl276\slmult1 Tools: Python 3.13, Streamlit, Pydantic, SQLAlchemy, PostgreSQL, SQLite for fictional demonstrations, AES-GCM encryption, local PDF parsing, ICS exports, Google GenAI SDK, Resend REST, disabled future SMS adapters, libphonenumber metadata, Pytest and Ruff. Codex supports development; generated code still requires review, tests and documented limits.\par
+\pard\sa140\sl276\slmult1 PatriotAI plan: Configure the VisaGuard Public Guidance agent (patriotai-configuration.md) using only reviewed public knowledge. The agent complements the Python dashboard and cannot access records, schedule messages or change dates. University account authentication and manual configuration remain separate steps.\par
+\pard\sa140\sl276\slmult1 Data flow: A fictional profile or approved sample document enters session memory. Validation identifies a supported class, arrival date and admit-until date. The user confirms the data before the Python engine computes remaining calendar days and a separate planning buffer. Public questions use the curated knowledge collection without access to private storage. Optional synthetic reminder consent creates a limited, encrypted record; calendar files are downloaded to the user's device. Architecture (../../assets/graphics/architecture.svg) and data flow (../../assets/graphics/data-flow.svg).\par
+\pard\sa140\sl276\slmult1 Human verification: Extracted fields are candidates, not government verification. Missing dates, D/S, conflicting documents, unsupported classes and unresolved changes or extensions require an official check and, when needed, qualified assistance. A later confirmed record must pass the same validation process; neither AI nor a pending application silently extends the date.\par
+\pard\sa140\sl276\slmult1 Notification workflow: Email and calendar are the current choices. SMS is visibly unavailable, with no phone input or SMS verification; backend guards reject requests and clean legacy jobs/phone data without affecting email. Reusable global phone parsing remains tested for future development. Weekly + urgent is the default, with daily and important-date alternatives, local time, quiet hours and previews. The Resend adapter is mocked in automated tests; no live email was sent. A private authorized email test can run without a database. Continuous email requires encrypted PostgreSQL, independent key storage and a worker, which remain undeployed. Free hosting does not guarantee timing. Notification architecture (../../assets/graphics/notification-architecture.svg).\par
+\pard\sa140\sl276\slmult1 Privacy lifecycle: Collect only what is needed, use it for the active purpose, and remove it when tracking ends. Immediate manual deletion and self-reported departure use the same workflow: authorize, block new work, cancel pending jobs, invalidate tokens, delete records and keys, clear session state, and verify that retrieval fails before reporting success. Private and synthetic reminder sessions expire after 20 minutes of inactivity, checked on access and by an in-process timer at most every 60 seconds while the process runs; process loss also clears runtime state. The reminder retention ceiling is the earlier of midnight in the selected time zone seven calendar days after the deadline or 180 days after original consent. Persistent return access is implemented through private codes but requires PostgreSQL and a separate key store; the current demo remains ephemeral. Previously exported calendars or provider records are outside the application's deletion control. Privacy lifecycle (../../assets/graphics/privacy-lifecycle.svg) and deletion sequence (../../assets/graphics/deletion-sequence.svg).\par
+\pard\sb240\sa160\keepn\b\fs30 Section 6 Ethical Privacy and Security Assessment\b0\fs22\par
+\pard\sb160\sa80\b Accuracy: AI invents a deadline\b0\par
+\pard\sa80\b Possible harm\b0 : A visitor plans around an incorrect date\par
+\pard\sa80\b Concrete safeguard\b0 : Python alone calculates from a validated, user-confirmed date; AI has no write access\par
+\pard\sb160\sa80\b Accuracy: outdated policy\b0\par
+\pard\sa80\b Possible harm\b0 : A user follows obsolete guidance\par
+\pard\sa80\b Concrete safeguard\b0 : Dated official sources, stale-source warnings and a documented human review process\par
+\pard\sb160\sa80\b Security: unauthorized access\b0\par
+\pard\sa80\b Possible harm\b0 : A person reads another person's information\par
+\pard\sa80\b Concrete safeguard\b0 : Random scoped capabilities, authorization on each sensitive operation and isolation tests\par
+\pard\sb160\sa80\b Privacy: document exposure\b0\par
+\pard\sa80\b Possible harm\b0 : Identifiers enter logs, storage or a provider request\par
+\pard\sa80\b Concrete safeguard\b0 : Approved synthetic samples only; local in-memory extraction; no raw document persistence or external transmission\par
+\pard\sb160\sa80\b Privacy: cross-user leakage\b0\par
+\pard\sa80\b Possible harm\b0 : One session sees another's dates or messages\par
+\pard\sa80\b Concrete safeguard\b0 : Session isolation; no sensitive shared cache; knowledge retrieval cannot access traveler records\par
+\pard\sb160\sa80\b Reliability: failed reminder\b0\par
+\pard\sa80\b Possible harm\b0 : A user assumes silence means there is no deadline\par
+\pard\sa80\b Concrete safeguard\b0 : Explicit simulation labels, delivery state and retries; calendar exports; no safety-critical reliability claim\par
+\pard\sb160\sa80\b Accuracy: incorrect extraction\b0\par
+\pard\sa80\b Possible harm\b0 : A candidate date is treated as authoritative\par
+\pard\sa80\b Concrete safeguard\b0 : Show fields and uncertainty; block missing/conflicting data; require human confirmation\par
+\pard\sb160\sa80\b Bias: discriminatory profiling\b0\par
+\pard\sa80\b Possible harm\b0 : Nationality or language is treated as a risk score\par
+\pard\sa80\b Concrete safeguard\b0 : No nationality collection, enforcement predictions or protected-characteristic profiling\par
+\pard\sb160\sa80\b Privacy: excessive retention\b0\par
+\pard\sa80\b Possible harm\b0 : A useful reminder becomes a historical dossier\par
+\pard\sa80\b Concrete safeguard\b0 : Bounded expiry, deletion on departure, immediate manual deletion and absence verification\par
+\pard\sb160\sa80\b Privacy: third-party limitations\b0\par
+\pard\sa80\b Possible harm\b0 : A deletion claim misleads the user\par
+\pard\sa80\b Concrete safeguard\b0 : Disclose calendar and message-provider retention; never promise remote erasure of delivered messages\par
+\pard\sb160\sa80\b Security: unauthorized deletion\b0\par
+\pard\sa80\b Possible harm\b0 : Someone stops another person's reminders\par
+\pard\sa80\b Concrete safeguard\b0 : Validate authority before deletion; use transactional cancellation and test invalid capabilities\par
+\pard\sb160\sa80\b Ethics: legal overconfidence\b0\par
+\pard\sa80\b Possible harm\b0 : A user substitutes an app for necessary advice\par
+\pard\sa80\b Concrete safeguard\b0 : Educational scope, cited limitations, uncertainty handling and referral for complex cases\par
+\pard\sb160\sa80\b Security: malicious PDF or prompt\b0\par
+\pard\sa80\b Possible harm\b0 : Untrusted input gains access or causes denial of service\par
+\pard\sa80\b Concrete safeguard\b0 : Strict sample allowlist, bounded parsing, no executable instructions, no AI tools or private-database access\par
+\pard\sb160\sa80\b Accessibility: language and device barriers\b0\par
+\pard\sa80\b Possible harm\b0 : The people who need help cannot use it\par
+\pard\sa80\b Concrete safeguard\b0 : Readable controls, keyboard testing and calendar alternatives; label draft translations, use approved English notification fallback and test RTL/long labels\par
+\pard\sa140\sl276\slmult1 We want users to understand the basis and limits of an answer, not feel pressured to trust a confident interface. Clear confirmation, source links and easy deletion support their autonomy, while avoiding profiling makes the experience fairer. Our team remains accountable for reviewing failures, correcting stale guidance and resisting claims that our tests prove legal compliance or production safety.\par
+\pard\sb240\sa160\keepn\b\fs30 Submission Checklist\b0\fs22\par
+\pard\sa140\sl276\slmult1 - Replace member and communication placeholders with the team's actual decisions.\par
+\pard\sa140\sl276\slmult1 - Review the final prototype and source dates before presenting; use the delivery report for actual validation results.\par
+\pard\sa140\sl276\slmult1 - Import the editable worksheet into Google Docs, preserve all six sections and inspect tables after import.\par
+\pard\sa140\sl276\slmult1 - Share with the instructor contact provided privately as an Editor, and set the required viewing access for others according to the assignment and course policy.\par
+\pard\sa140\sl276\slmult1 - Confirm access from the Google sharing dialog and submit the actual link. This repository does not establish that sharing or submission has occurred.\par
+\pard\sb240\sa160\keepn\b\fs30 References and Evidence Notes\b0\fs22\par
+\pard\sa140\sl276\slmult1 Source recheck: November 28, 2026. Accessible State/GovInfo pages were rechecked; CBP/USCIS access limits remain partial, with their earlier review dates preserved. Publication dates and applicability are recorded in the research review. The original DHS report could not be directly retrieved during research; the historical figure above uses an official rule's citation to that report. The professor's story is explicitly unverified. Neither source establishes how many mistakes VisaGuard could prevent.\par
+\pard\sa140\sl276\slmult1 1. Department of State \u8212? visa expiration and duration of stay (https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date.html).\par
+\pard\sa140\sl276\slmult1 2. Department of State \u8212? visitor visas (https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html).\par
+\pard\sa140\sl276\slmult1 3. CBP \u8212? official I-94 portal (https://i94.cbp.dhs.gov/home).\par
+\pard\sa140\sl276\slmult1 4. USCIS \u8212? extend your stay (https://www.uscis.gov/visit-the-united-states/extend-your-stay).\par
+\pard\sa140\sl276\slmult1 5. State Department rule \u8212? permanent visa bond program, August 3, 2026 (https://www.govinfo.gov/content/pkg/FR-2026-08-03/html/2026-15726.htm).\par
+\pard\sa140\sl276\slmult1 6. Department of State \u8212? current countries subject to visa bonds (https://travel.state.gov/en/newsroom/visas/2026/countries-subject-to-visa-bonds.html).\par
+\pard\sb240\sa160\keepn\b\fs30 Phase 3 implementation evidence\b0\fs22\par
+\pard\sa140\sl276\slmult1 Read-only probes verified Gemini metadata/model availability. Resend recognizes a sending-only key; sender authorization is unestablished because RESEND_FROM is absent. Gemini billing/terms attestations remain false. Controlled live test commands are prepared, not executed. SMS is disabled. No live generation, email delivery, database deployment or publication is claimed. Exact results and next steps are in validation (../security/validation.md) and the runbook (../deployment/providers-and-worker.md).\par
+\pard\sa140\sl276\slmult1 Additional references: Google GenAI SDK (https://googleapis.github.io/python-genai/), Gemini terms (https://aistudio.google.com/docs/terms), Resend email API (https://resend.com/docs/api-reference/emails/send-email), and the dated provider research in this repository.\par
+}

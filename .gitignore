@@ -1,0 +1,39 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.db
+*.sqlite*
+*.log
+*.key
+.runtime/
+.cache/
+build/
+dist/
+*.egg-info/
+node_modules/
+test-results/
+# Machine-specific editor, agent and diagnostic configuration
+.vscode/
+.idea/
+.codex/
+.agents/
+*.code-workspace
+.DS_Store
+Thumbs.db
+.coverage.*
+coverage.xml
+# SQLite sidecars and private key material
+*.db-wal
+*.db-shm
+*.db-journal
+*.pem
+# Populated secrets in any nested Streamlit app are private too
+**/.streamlit/secrets.toml

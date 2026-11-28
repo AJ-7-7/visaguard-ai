@@ -1,0 +1,11 @@
+{
+  "entry": "app.py",
+  "recipient": "owner-authorized; not recorded",
+  "verification": "delivered and ownership verified by received code",
+  "reminder": "accepted",
+  "delivery_status": "not confirmed through API",
+  "cleanup": "deleted through normal application",
+  "inbox_delivery": "owner confirmed receipt of test reminder",
+  "scheduled_delivery": "not active",
+  "regression_tests_send_live_email": false
+}

@@ -1,0 +1,264 @@
+[
+  {
+    "id": "visa-validity",
+    "title": "Visa validity and authorized stay are different",
+    "agency": "U.S. Department of State",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date.html",
+    "reviewed_on": "2026-11-28",
+    "publication_date": null,
+    "version": "retrieved-2026-11-28",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "visa",
+      "expiration",
+      "deadline",
+      "admission",
+      "i94",
+      "duration",
+      "stay"
+    ],
+    "summary": "A visa permits travel to request admission; it does not guarantee entry or determine the length of a stay. CBP records an admission end date or a duration-of-status notation. Use the latest applicable official admission or authorization record, not the visa expiration date.",
+    "action": "Check the admit-until date and admission class on your official record before confirming a date in VisaGuard.",
+    "limitations": "D/S, conflicting records, pending applications and changes of status need individual verification. A countdown is not a legal status determination.",
+    "review_status": "verified"
+  },
+  {
+    "id": "visitor-requirements",
+    "title": "Visitor visa application requirements and eligibility",
+    "agency": "U.S. Department of State",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+    "reviewed_on": "2026-11-28",
+    "publication_date": null,
+    "version": "reviewed-2026-11-28",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "requirements",
+      "requirement",
+      "required",
+      "documents",
+      "documentation",
+      "apply",
+      "applying",
+      "eligibility",
+      "interview",
+      "ds160",
+      "visitor",
+      "visa"
+    ],
+    "summary": "Visitor visa applicants generally need a valid passport, DS-160 confirmation, a qualifying photo and any required fee receipt. An interview is generally required, with limited exceptions. Consular officers may request evidence of the trip purpose, intent to depart and ability to pay trip costs. Follow the relevant embassy or consulate instructions; passport-validity exceptions and application steps can vary.",
+    "action": "Check the embassy or consulate instructions and official document checklist before applying. Review whether the trip fits B-1 business or B-2 tourism activities.",
+    "limitations": "Meeting a checklist does not guarantee issuance or admission. Application requirements differ from rules during an admitted stay. Do not upload identifying documents to VisaGuard.",
+    "review_status": "verified"
+  },
+  {
+    "id": "visitor-activities",
+    "title": "Visitor activities, employment and study",
+    "agency": "U.S. Department of State",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+    "reviewed_on": "2026-11-28",
+    "publication_date": null,
+    "version": "retrieved-2026-11-28",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "business",
+      "tourism",
+      "work",
+      "employment",
+      "study",
+      "school",
+      "restrictions",
+      "b1",
+      "b2"
+    ],
+    "summary": "B-1 covers specified temporary business activities, such as meetings or contract negotiations. B-2 covers activities such as tourism and family visits. Visitor visas generally do not permit employment or academic study. The State Department distinguishes a short, recreational, non-credit course from academic study.",
+    "action": "Compare your planned activity with official guidance and obtain qualified advice when an activity is unclear.",
+    "limitations": "A combined B-1/B-2 visa is not proof of the class of admission. This summary does not cover every exception or activity.",
+    "review_status": "verified"
+  },
+  {
+    "id": "i94-record",
+    "title": "Retrieve and review your official admission record",
+    "agency": "U.S. Customs and Border Protection",
+    "url": "https://i94.cbp.dhs.gov/help",
+    "reviewed_on": "2026-11-27",
+    "publication_date": null,
+    "version": "official-search-index-2026-11-27",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "i94",
+      "record",
+      "verify",
+      "retrieval",
+      "correction",
+      "document",
+      "admit"
+    ],
+    "summary": "CBP's I-94/I-95 website offers retrieval of recent admission records for most admission classes. Travelers should retrieve their own record directly from CBP and resolve errors through official CBP assistance.",
+    "action": "Open https://i94.cbp.dhs.gov/ yourself. Do not enter government identifiers or credentials into VisaGuard.",
+    "limitations": "Official search-index content was reviewed; direct page extraction returned a JavaScript shell. VisaGuard has no government connection and cannot retrieve, authenticate or correct a record.",
+    "review_status": "partial"
+  },
+  {
+    "id": "extensions-changes",
+    "title": "Extensions and changes of nonimmigrant status",
+    "agency": "U.S. Citizenship and Immigration Services",
+    "url": "https://www.uscis.gov/sites/default/files/document/forms/i-539instr.pdf",
+    "reviewed_on": "2026-11-27",
+    "publication_date": null,
+    "version": "I-539-instructions-edition-08-28-24-indexed-2026-11-27",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "extension",
+      "extend",
+      "change",
+      "status",
+      "pending",
+      "i539",
+      "application"
+    ],
+    "summary": "Form I-539 instructions describe how eligible nonimmigrants request extensions or changes of status. Applications generally must be filed before the current authorized stay expires; eligibility, timing and exceptions require careful review.",
+    "action": "Consult current USCIS instructions and qualified assistance before acting. VisaGuard requires a newly confirmed applicable official record before changing a tracked deadline.",
+    "limitations": "Only official indexed PDF excerpts were available; direct USCIS requests returned HTTP 403. Recheck the current form edition. Pending applications are outside this prototype's deadline assessment scope.",
+    "review_status": "partial"
+  },
+  {
+    "id": "staying-longer",
+    "title": "Staying beyond an authorized admission",
+    "agency": "U.S. Department of State",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date.html",
+    "reviewed_on": "2026-11-28",
+    "publication_date": null,
+    "version": "reviewed-2026-11-28",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "overstay",
+      "longer",
+      "consequences",
+      "late"
+    ],
+    "summary": "Staying beyond an authorized period can affect future visa eligibility and generally void a visa. Exceptions, including certain timely pending applications, require individual review. An extension request does not supply a new admit-until date for this tracker.",
+    "action": "Check your latest applicable official record and current USCIS instructions. Seek qualified immigration assistance for a personal situation.",
+    "limitations": "This is general guidance, not a determination of status or consequences in an individual case.",
+    "review_status": "verified"
+  },
+  {
+    "id": "visa-bonds",
+    "title": "Individual visa bond conditions",
+    "agency": "U.S. Department of State",
+    "url": "https://travel.state.gov/en/newsroom/visas/2026/countries-subject-to-visa-bonds.html",
+    "reviewed_on": "2026-11-28",
+    "publication_date": "2026-10-02",
+    "version": "retrieved-2026-11-28",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "bond",
+      "refund",
+      "money",
+      "payment",
+      "departure",
+      "airport",
+      "financial"
+    ],
+    "summary": "Some otherwise eligible visitors face a bond determined by a consular officer. The current page lists $10,000, $15,000 or $20,000. Bond holders must use commercial air ports, including CBP preclearance locations. Individual bond terms and official departure records govern cancellation and breach decisions.",
+    "action": "Review your actual bond instructions and the current official page. Pay only when directed by a consular officer using the specified government process.",
+    "limitations": "Not every visitor requires a bond. VisaGuard does not decide applicability, collect nationality, process payments or guarantee refunds. A self-reported departure is not government confirmation. Country lists and conditions can change.",
+    "review_status": "verified"
+  },
+  {
+    "id": "traveler-compliance",
+    "title": "Existing CBP traveler compliance tools",
+    "agency": "U.S. Customs and Border Protection",
+    "url": "https://www.help.cbp.gov/s/article/Article-1357?language=en_US",
+    "reviewed_on": "2026-11-27",
+    "publication_date": null,
+    "version": "official-search-index-2026-11-27",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "compliance",
+      "email",
+      "reminder",
+      "government",
+      "notifications",
+      "cbp"
+    ],
+    "summary": "CBP already offers a View Compliance function and reminder emails for certain travelers. Its FAQ describes notifications concerning ten days remaining or potential violations. Receiving no reminder is not evidence of permission to remain.",
+    "action": "Use official resources directly and check whether your admission category is supported. Do not rely on any reminder service as the only way to track your record.",
+    "limitations": "Official indexed text was reviewed, but the direct help page returned a rendering error. The I-94 FAQ limits View Compliance to specified visa-waiver categories, not ordinary B-1/B-2 admissions. VisaGuard is independent of CBP.",
+    "review_status": "partial"
+  },
+  {
+    "id": "departure-recording",
+    "title": "Departure records and travel evidence",
+    "agency": "U.S. Customs and Border Protection",
+    "url": "https://www.help.cbp.gov/s/article/Article-1330?language=en_US",
+    "reviewed_on": "2026-11-27",
+    "publication_date": null,
+    "version": "official-search-index-2026-11-27",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "departure",
+      "depart",
+      "leave",
+      "exit",
+      "land",
+      "travel",
+      "record"
+    ],
+    "summary": "CBP records air and sea departures using carrier or CBP information. An electronic I-94 arrival followed by a land departure may leave an incomplete departure record. CBP guidance explains evidence travelers may need when their departure is missing.",
+    "action": "Review official departure guidance appropriate to your route. Bond holders must separately follow their bond's commercial-air travel conditions.",
+    "limitations": "Official indexed content was reviewed; direct help pages could not be fully rendered. VisaGuard's departure button only stops tracking and deletes application data; it does not report departure to CBP.",
+    "review_status": "partial"
+  },
+  {
+    "id": "overstay-context",
+    "title": "Historical scale and the current bond rule",
+    "agency": "U.S. Department of State / Federal Register (GovInfo)",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-03/html/2026-15726.htm",
+    "reviewed_on": "2026-11-28",
+    "publication_date": "2026-08-03",
+    "version": "retrieved-2026-11-28",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "statistics",
+      "overstay",
+      "research",
+      "scale",
+      "bond",
+      "rule"
+    ],
+    "summary": "The August 2026 final rule establishes a permanent visa bond program. Citing DHS, it reports 269,382 FY2024 overstay events for B-1/B-2 air/sea visitors excluding Canada, Mexico and Visa Waiver Program participants.",
+    "action": "Use this historical statistic only with its fiscal year, population and source. It includes departed-late and suspected in-country cases.",
+    "limitations": "This is an official secondary citation of DHS data; the direct DHS report was inaccessible. The statistic does not measure accidental or preventable cases, current population, or VisaGuard's effectiveness.",
+    "review_status": "verified"
+  }
+]

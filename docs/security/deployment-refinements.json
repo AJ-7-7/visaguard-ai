@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-28",
+  "version": "0.5.1",
+  "tests_passed": 300,
+  "business_statement_coverage_percent": 94.07,
+  "covered_statements": 1729,
+  "total_statements": 1838,
+  "ui_excluded_from_coverage": true,
+  "ruff_lint_and_format": "passed",
+  "dependency_consistency": "passed",
+  "repository_scan": "no_detector_findings",
+  "runtime_packages_audited": 62,
+  "development_packages_audited": 93,
+  "known_vulnerabilities": 0,
+  "env_unchanged": true,
+  "local_browser": {
+    "requirements_live_gemini_with_official_citations": "passed",
+    "local_admission_class_context": "passed",
+    "countdown_total_71_elapsed_11_remaining_60": "passed",
+    "navigation_separate_sessions_mobile_and_deletion": "passed",
+    "public_entry_direct_http": "passed",
+    "public_entry_iframe_http": "passed",
+    "email_sends_this_pass": 0,
+    "sms": "disabled"
+  },
+  "prior_email_evidence": "live-email-phase5.json; owner confirmed verification and test reminder receipt",
+  "deployed_https": "not_performed",
+  "actual_google_sites_embed": "not_performed",
+  "remote_linux_execution": "not_performed",
+  "continuous_scheduling": "inactive; database/key/worker validation pending",
+  "cloud_host_controls": "review required; platform overrides local XSRF and usage telemetry settings",
+  "public_scope": "fictional-only preview; no operator email controls or live sends"
+}

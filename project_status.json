@@ -1,0 +1,155 @@
+{
+  "product": "VisaGuard AI",
+  "version": "0.5.1",
+  "updated_on": "2026-11-28",
+  "status": "final_refinements_tested_cloud_prepared_not_deployed_scheduling_inactive",
+  "publicly_deployed": false,
+  "publication_audit": {
+    "academic_deployment_approved": true,
+    "feature_changes": false,
+    "original_history_publishable": false,
+    "reason": "institutional_contact_in_historical_academic_documents",
+    "current_documents_redacted": 5,
+    "original_history_preserved": true,
+    "sanitized_snapshot": ".runtime/publication-0.5.1",
+    "publication_branch": "main",
+    "remote_configured": false,
+    "pushed": false,
+    "linux_python313_tests_passed": 300,
+    "runtime_pins_linux_resolved_unchanged": 62,
+    "next_action": "Obtain exact authorized GitHub visaguard-ai URL and permission to push the sanitized snapshot"
+  },
+  "deployment": {
+    "entry_point": "cloud_app.py",
+    "server_secrets_supported": true,
+    "public_scope": "fictional_only_no_live_sends_or_operator_controls",
+    "local_direct_and_iframe_smoke": "passed",
+    "actual_https_and_google_sites_smoke": "pending_publication",
+    "cloud_host_control_review": "required_XSRF_and_usage_telemetry_overrides",
+    "scheduled_infrastructure_validated": false,
+    "new_email_sends_this_refinement": 0
+  },
+  "real_data_enabled": true,
+  "external_ai_enabled": true,
+  "real_notifications_enabled": false,
+  "live_generation_tested": true,
+  "live_message_delivery_tested": true,
+  "tests": {
+    "passed": 300,
+    "failed": 0,
+    "business_logic_statement_coverage_percent": 94.07,
+    "covered_statements": 1729,
+    "total_statements": 1838
+  },
+  "checks": {
+    "ruff_lint": "passed",
+    "ruff_format": "passed",
+    "runtime_dependency_audit": "no_known_vulnerabilities",
+    "development_dependency_audit": "no_known_vulnerabilities",
+    "repository_scan": "no_detector_findings",
+    "env_unchanged": true,
+    "app_test": "passed",
+    "current_build_headless_browser_smoke": "passed",
+    "supplementary_browser_review": "passed",
+    "local_http_health": 200,
+    "synthetic_worker": "one_email_simulated_zero_duplicates_deletion_verified_sms_disabled",
+    "dependency_consistency": "passed"
+  },
+  "providers": {
+    "gemini": {
+      "configured": true,
+      "state": "connection verified",
+      "generation": "verified_through_normal_app_browser",
+      "free_tier_confirmed": true,
+      "terms_confirmed": true,
+      "authentication": "successful",
+      "selected_model": "available",
+      "billing_tier": "requires account review"
+    },
+    "resend": {
+      "configured": true,
+      "state": "verified_for_authorized_inbox",
+      "sender": "accepted_for_authorized_test",
+      "sender_authorized": "provider accepted test inbox",
+      "authentication": "successful send",
+      "domain_probe": "not permitted or unavailable",
+      "restriction": "sending-only key cannot list domains",
+      "recipient_delivery": "OTP verified; owner confirmed test reminder receipt",
+      "delivery_status_api": "not confirmed"
+    },
+    "textbelt": {
+      "configured": false,
+      "state": "unavailable",
+      "key_type": "absent",
+      "route_allowlist": "unavailable",
+      "authentication": "not checked",
+      "recipient_delivery": "not tested"
+    },
+    "vonage": {
+      "configured": false,
+      "state": "unavailable",
+      "sender": "unavailable",
+      "authentication": "not checked"
+    },
+    "database": {
+      "state": "unavailable",
+      "key_store": "unavailable"
+    },
+    "notifications": {
+      "state": "restricted",
+      "live_test": "authorized normal-app OTP and one reminder; owner confirmed receipt",
+      "live_send_flag": false,
+      "spending_authorized": false,
+      "recipient_allowlist": "unavailable",
+      "sms": "disabled for this release",
+      "sms_enabled_flag": false
+    }
+  },
+  "privacy": {
+    "private_session_inactivity_seconds": 1200,
+    "maintenance_interval_seconds": 60,
+    "retention_deadline_offset_days": 7,
+    "retention_absolute_days": 180,
+    "default_reminder_store": "private_session_calendar_preview; separate encrypted synthetic classroom store",
+    "optional_persistent_store": "TLS_PostgreSQL_ciphertext_and_independent_record_key_database",
+    "persistent_store_configured": false,
+    "deletion_verified_in_tests": true,
+    "forensic_erasure_claimed": false
+  },
+  "languages": {
+    "resource_sets": 14,
+    "non_english_review": "draft",
+    "notification_fallback": "source_approved_English"
+  },
+  "phase1_checkpoint": "73f3326",
+  "implementation_checkpoint": "e435f07",
+  "git_history_command": "git log --oneline -4",
+  "launch_command": ".\\.venv\\Scripts\\python.exe -m streamlit run app.py --server.address=127.0.0.1",
+  "next_action": "Authorize publication, configure cloud secrets/base URL, review host controls and run HTTPS/Google Sites smoke; scheduling requires separately validated storage and worker",
+  "external_actions": [
+    "resend_sender_and_domain_review",
+    "TLS_data_database_and_independent_key_lifecycle",
+    "authorized_remote_worker_and_hosting",
+    "team_information",
+    "worksheet_sharing",
+    "patriotai_configuration",
+    "google_sites_publication"
+  ],
+  "limitations": [
+    "non_english_translation_drafts",
+    "no_deployed_PostgreSQL_validation",
+    "external_retention_and_key_backup_limits",
+    "free_scheduler_timing_not_guaranteed",
+    "partial_official_source_access",
+    "rtf_word_pagination_not_verified",
+    "remote_linux_CI_not_executed",
+    "SMS_disabled_release",
+    "actual_email_client_rendering_unverified",
+    "continuous_email_scheduling_inactive",
+    "arbitrary_recipient_eligibility_unverified",
+    "public_hosting_not_performed",
+    "actual_https_and_google_sites_not_verified",
+    "cloud_platform_overrides_local_XSRF_and_telemetry_settings"
+  ],
+  "sms_enabled": false
+}

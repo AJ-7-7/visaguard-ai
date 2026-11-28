@@ -1,0 +1,9 @@
+{
+  "mobile_sections": 4,
+  "german_long_labels": "passed",
+  "return_code_rejection": "passed",
+  "about_page": "passed",
+  "worksheet_html": "six sections present; no horizontal overflow",
+  "word_pagination": "not verified",
+  "email_template": "desktop/mobile browser rendering passed; actual email clients untested"
+}

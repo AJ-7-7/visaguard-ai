@@ -1,0 +1,49 @@
+{
+  "gemini": {
+    "configured": true,
+    "state": "connection verified",
+    "generation": "restricted",
+    "free_tier_confirmed": false,
+    "terms_confirmed": false,
+    "authentication": "successful",
+    "selected_model": "available",
+    "billing_tier": "requires account review"
+  },
+  "resend": {
+    "configured": true,
+    "state": "restricted",
+    "sender": "unavailable",
+    "sender_authorized": "not established",
+    "authentication": "recognized restricted key",
+    "domain_probe": "not permitted or unavailable",
+    "restriction": "sending-only key cannot list domains",
+    "recipient_delivery": "not tested"
+  },
+  "textbelt": {
+    "configured": false,
+    "state": "unavailable",
+    "key_type": "absent",
+    "route_allowlist": "unavailable",
+    "authentication": "not checked",
+    "recipient_delivery": "not tested"
+  },
+  "vonage": {
+    "configured": true,
+    "state": "configured",
+    "sender": "configured",
+    "authentication": "not checked"
+  },
+  "database": {
+    "state": "unavailable",
+    "key_store": "unavailable"
+  },
+  "notifications": {
+    "state": "restricted",
+    "live_test": "not performed",
+    "live_send_flag": false,
+    "spending_authorized": false,
+    "recipient_allowlist": "unavailable",
+    "sms": "disabled for this release",
+    "sms_enabled_flag": false
+  }
+}

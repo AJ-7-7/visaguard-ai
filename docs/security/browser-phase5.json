@@ -1,0 +1,78 @@
+{
+  "entry": "app.py",
+  "actual_date": "2026-11-28",
+  "countdowns": [
+    {
+      "remaining": 90,
+      "duration": 113,
+      "saved_deadline": "2027-02-26",
+      "navigation_persisted": true
+    },
+    {
+      "remaining": 60,
+      "duration": 83,
+      "saved_deadline": "2027-01-27",
+      "navigation_persisted": true
+    },
+    {
+      "remaining": 14,
+      "duration": 37,
+      "saved_deadline": "2026-12-12",
+      "navigation_persisted": true
+    },
+    {
+      "remaining": 3,
+      "duration": 26,
+      "saved_deadline": "2026-12-01",
+      "navigation_persisted": true
+    }
+  ],
+  "conversation": [
+    {
+      "question": "hello",
+      "rendered_answer": "smart_toy\n\nHello! I can help you check your recorded deadline, plan reminders and understand visitor guidance. What would you like to know?\n\nVisaGuard assistant"
+    },
+    {
+      "question": "thanks",
+      "rendered_answer": "smart_toy\n\nYou're welcome. I'm here if you have another question.\n\nVisaGuard assistant"
+    },
+    {
+      "question": "what can you do",
+      "rendered_answer": "smart_toy\n\nI can show your confirmed deadline and days remaining, explain public visitor guidance, and help you find reminder settings. Edit dates in My stay; manage email and calendar alerts in Reminders.\n\nVisaGuard assistant"
+    },
+    {
+      "question": "when shiudl i return",
+      "rendered_answer": "smart_toy\n\nYour confirmed recorded admission deadline is December 01, 2026. 3 calendar days remain. Verify your official record before making travel decisions.\n\nYour recorded stay \u00b7 calculated locally"
+    },
+    {
+      "question": "when is my deadline",
+      "rendered_answer": "smart_toy\n\nYour confirmed recorded admission deadline is December 01, 2026. 3 calendar days remain. Verify your official record before making travel decisions.\n\nYour recorded stay \u00b7 calculated locally"
+    },
+    {
+      "question": "can i wok while im here",
+      "rendered_answer": "smart_toy\n\nVisitor visas such as B-1 and B-2 generally do not permit employment. B-1 covers specified temporary business activities like meetings or contract negotiations, while B-2 covers activities like tourism and family visits. The State Department distinguishes short recreational non-credit courses from academic study, which is also generally not permitted. Compare your planned activity with official guidance and obtain qualified advice if an activity is unclear. A combined B-1/B-2 visa does not prove the class of admission.\n\nGemini \u00b7 public sources\n\nkeyboard_arrow_right\n\nSources"
+    },
+    {
+      "question": "what is an i94",
+      "rendered_answer": "smart_toy\n\nAn I-94 is an official admission record created by Customs and Border Protection (CBP). Most admission classes allow travelers to retrieve their recent admission records directly from the official CBP website. This record provides the authorized admission class and admit-until date, which determines the length of stay rather than the visa expiration date. Travelers should use their official record to check stay details and resolve any errors through official CBP assistance.\n\nGemini \u00b7 public sources\n\nkeyboard_arrow_right\n\nSources"
+    },
+    {
+      "question": "can i extend my stay",
+      "rendered_answer": "smart_toy\n\nEligible nonimmigrants may request extensions of stay by following Form I-539 instructions. Applications generally must be filed before the current authorized stay expires. Eligibility, timing, and exceptions require careful review, and staying beyond an authorized admission can affect future visa eligibility and void a visa. As next steps, consult current USCIS instructions and qualified immigration assistance before acting. Note that pending applications are outside this tracker's deadline assessment scope, and an extension request does not supply a new admit-until date for this tracker.\n\nGemini \u00b7 public sources\n\nkeyboard_arrow_right\n\nSources"
+    },
+    {
+      "question": "what if i stay longer",
+      "rendered_answer": "smart_toy\n\nStaying beyond an authorized period can impact future visa eligibility and typically voids the visa. Exceptions, such as certain timely pending applications, require individual review, and an extension request does not provide a new admit-until date for tracking purposes. You should check your latest official admission record and consult current USCIS instructions, seeking qualified immigration assistance for any personal situation.\n\nGemini \u00b7 public sources\n\nkeyboard_arrow_right\n\nSources"
+    },
+    {
+      "question": "tell me more",
+      "rendered_answer": "smart_toy\n\nStaying beyond an authorized period can affect future visa eligibility and generally void a visa. Exceptions, including certain timely pending applications, require individual review, and an extension request does not supply a new admit-until date. A visa permits travel to request admission, but the CBP record determines the authorized length of stay. As next steps, check your latest applicable official record and current USCIS instructions, and seek qualified immigration assistance for a personal situation. Important limitations include that this is general guidance rather than a determination of status or individual consequences, and pending applications are outside deadline assessment scope.\n\nGemini \u00b7 public sources\n\nkeyboard_arrow_right\n\nSources"
+    }
+  ],
+  "email": "visible; surrounding whitespace removed; domain normalized; plus/local case preserved; malformed rejected; sends correctly gated",
+  "calendar": "current confirmed deadline exported",
+  "deletion": "profile and conversation cleared; no scenario recreated",
+  "layout": "equal desktop cards; mobile chat no horizontal overflow",
+  "mobile_onboarding_email": "visible, no horizontal overflow",
+  "citations": "official links and dated review labels visible in expanded source panel"
+}

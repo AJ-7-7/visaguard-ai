@@ -1,0 +1,24 @@
+{
+  "question": "What is the difference between visa expiration and an admission deadline?",
+  "sources": [
+    "visa-validity"
+  ],
+  "configured": true,
+  "free_tier_confirmed": true,
+  "terms_confirmed": true,
+  "authorized": true
+}
+{
+  "live_generation": true,
+  "mode": "Gemini \u00b7 public sources",
+  "words": 79,
+  "answer": "A visa permits travel to request admission, but it does not guarantee entry or determine how long you may stay. Customs and Border Protection records an admission end date or a duration-of-status notation. You should rely on the latest applicable official admission or authorization record rather than the visa expiration date. These details are educational and not legal advice. Please verify your own official records, as situations involving duration of status, conflicting records, or pending applications require individual verification.",
+  "official_sources": [
+    {
+      "id": "visa-validity",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date.html",
+      "reviewed_on": "2026-11-28"
+    }
+  ],
+  "human_relevance_review": "required"
+}

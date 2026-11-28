@@ -1,0 +1,36 @@
+{
+  "pages": [
+    "Overview",
+    "My stay",
+    "My requirements",
+    "AI assistant",
+    "Reminders"
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1050,
+      "no_overflow": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "no_overflow": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "no_overflow": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "no_overflow": true
+    }
+  ],
+  "keyboard": true,
+  "channels": true,
+  "deletion": true,
+  "rtl": true,
+  "browser_errors": 0
+}

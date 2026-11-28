@@ -1,0 +1,38 @@
+{
+  "reference_date": "2026-11-28",
+  "countdowns": [
+    {
+      "remaining": 90,
+      "saved_deadline": "2027-02-26",
+      "navigation_persisted": true
+    },
+    {
+      "remaining": 30,
+      "saved_deadline": "2026-12-28",
+      "navigation_persisted": true
+    },
+    {
+      "remaining": 7,
+      "saved_deadline": "2026-12-05",
+      "navigation_persisted": true
+    },
+    {
+      "remaining": 1,
+      "saved_deadline": "2026-11-29",
+      "navigation_persisted": true
+    },
+    {
+      "remaining": 0,
+      "saved_deadline": "2026-11-28",
+      "navigation_persisted": true
+    },
+    {
+      "remaining": -1,
+      "saved_deadline": "2026-11-27",
+      "navigation_persisted": true
+    }
+  ],
+  "email": "input, invalid feedback, consent, simulation, cooldown, verified, change passed",
+  "conversation": "Enter, multi-turn, suggestion, current local date, unsupported feedback, navigation passed",
+  "deletion": "tracking and conversation removed"
+}

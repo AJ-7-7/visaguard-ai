@@ -1,0 +1,47 @@
+name: Reminder worker prototype
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: visaguard-reminder-worker
+  cancel-in-progress: false
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/notification_worker.py --synthetic-smoke
+  authorized-reminders:
+    if: vars.AUTHORIZED_REMINDER_WORKER == 'true'
+    environment: authorized-reminders
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python scripts/notification_worker.py --allow-authorized-live
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          KEY_DATABASE_URL: ${{ secrets.KEY_DATABASE_URL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_FROM: ${{ secrets.RESEND_FROM }}
+          SMS_ENABLED: 'false'
+          VISAGUARD_PUBLIC_MODE: 'false'
+          SCHEDULED_DELIVERY_VALIDATED: ${{ vars.SCHEDULED_DELIVERY_VALIDATED }}
+          PUBLIC_APP_BASE_URL: ${{ vars.PUBLIC_APP_BASE_URL }}
+          LIVE_NOTIFICATIONS_ENABLED: 'true'
+          NOTIFICATION_SPENDING_AUTHORIZED: ${{ vars.NOTIFICATION_SPENDING_AUTHORIZED }}
+          AUTHORIZED_DESTINATION_HASHES: ${{ secrets.AUTHORIZED_DESTINATION_HASHES }}
