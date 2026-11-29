@@ -14,6 +14,7 @@ def main():
     parser.add_argument("--url", required=True)
     parser.add_argument("--browser", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--direct-only", action="store_true", help="Skip nested iframe startup")
     parser.add_argument(
         "--observe", action="store_true", help="Record the existing layout before a fix"
     )
@@ -39,6 +40,8 @@ def main():
             (1440, 1050, True),
             (390, 844, True),
         ]:
+            if embedded and args.direct_only:
+                continue
             name = f"{'embedded' if embedded else 'direct'}-{width}"
             if width not in contexts:
                 contexts[width] = browser.new_context(viewport={"width": width, "height": height})
@@ -101,6 +104,18 @@ def main():
             expect(frame.get_by_test_id("stException")).to_have_count(0)
             if not args.observe:
                 assert metrics["clear"], name
+                if origin.hostname in {"127.0.0.1", "localhost"}:
+                    # Reproduce a framework style injected after our stylesheet.
+                    # Top clearance must survive both direct and embed layout resets.
+                    late_style = frame.add_style_tag(
+                        content=('[data-testid="stMainBlockContainer"]{padding-top:0}')
+                    )
+                    first_top = frame.locator('[data-testid="stMainBlockContainer"]').evaluate(
+                        "el => (el.querySelector('[data-testid=stCaptionContainer] p') || "
+                        "el.querySelector('h1')).getBoundingClientRect().top"
+                    )
+                    assert first_top >= metrics["header_bottom"] + 8, "Late styles clip content"
+                    late_style.evaluate("el => el.remove()")
                 if metrics["classroom_notice_checked"] and width == 1440 and not embedded:
                     frame.get_by_test_id("stSidebar").get_by_text("Reminders", exact=True).click()
                     expect(

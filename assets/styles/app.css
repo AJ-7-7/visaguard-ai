@@ -1,7 +1,7 @@
 :root{--navy:#10283f;--teal:#16877b;--muted:#536577;--line:#dce5ec}
 .stApp{background:#f5f7fa;color:var(--navy);font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}
-/* Reserve Streamlit's fixed header and a readable gap in direct and embedded views. */
-[data-testid="stMainBlockContainer"]{padding-top:calc(4.5rem + env(safe-area-inset-top,0px));padding-bottom:2rem;max-width:1240px}
+/* Keep content below the fixed header even when Streamlit injects later embed styles. */
+.stApp [data-testid="stMainBlockContainer"]{padding-top:calc(max(5rem,80px) + env(safe-area-inset-top,0px))!important;padding-bottom:2rem;max-width:1240px}
 [data-testid="stSidebar"]{background:#0b1c2d;border-right:1px solid #20374a}
 [data-testid="stSidebar"] *{color:#eaf1f7}
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"]{color:#b9c9d6}

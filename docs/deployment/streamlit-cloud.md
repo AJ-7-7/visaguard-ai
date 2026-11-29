@@ -40,17 +40,33 @@ Leave `PRIVATE_EMAIL_TEST_ENABLED`, `LIVE_NOTIFICATIONS_ENABLED`, `NOTIFICATION_
 
 This is an immediate demonstration: one verification email and one verified test reminder, to **one owner-approved inbox**, in a maximum **30-minute UTC window**. It does not schedule future emails. No new live email has been sent during this update; automated tests use mocked Resend responses. Prior private email receipt does not establish cloud delivery.
 
-1. Privately set `RESEND_API_KEY` and `RESEND_FROM` in Cloud Secrets. Use the existing Resend account. A `resend.dev` sender is restricted to the registered account inbox; a verified sender domain is needed for other eligible recipients. An API key alone does not authorize a send or cost. [Official sender restriction](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain).
+1. Privately set `AUTHORIZED_TEST_EMAIL` to the single permitted inbox, plus the existing `RESEND_API_KEY` and `RESEND_FROM`, in Cloud Settings → Secrets. Streamlit exposes root-level secrets as server environment variables; the app also accepts `AUTHORIZED_TEST_EMAIL` directly from the server environment. A server environment value takes precedence if both are present. This setting is never taken from browser input or the local `.env` in cloud mode. The address is normalized and converted to the existing recipient hash; it is not retained in application settings, prefilled in the UI or printed in diagnostics. A `resend.dev` sender is restricted to the registered account inbox; a verified sender domain is needed for other eligible recipients. An API key or permitted recipient alone does not authorize a send or cost. [Official sender restriction](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain).
 2. Immediately before the presentation, explicitly authorize the destination and possible provider cost by running:
 
    ```powershell
    .\.venv\Scripts\python.exe scripts\prepare_demo_access.py --authorize-send --authorize-cost
    ```
 
-   Enter the authorized inbox at the hidden prompt. The helper sends nothing and leaves `.env` unchanged. It creates ignored `.runtime/cloud-demo-settings.toml` (seven `DEMO_*` settings) and `.runtime/presentation-access.txt` (random operator code). It stores the destination hash, not the address. Keep both files private; hashes of email addresses are still sensitive configuration.
-3. Merge those seven generated settings into the private Cloud Secrets editor, preserving the other settings. Saving secrets may restart the app. The window starts when the helper runs, so finish configuration promptly. Never reuse an old grant ID for a new window. A deliberate new authorization uses the helper's `--replace` option.
+   The helper uses `AUTHORIZED_TEST_EMAIL` from its own process environment when present, otherwise asks for the same inbox at a hidden prompt. Do not put a private address in command-line arguments or chat. It sends nothing and leaves `.env` unchanged. It creates ignored `.runtime/cloud-demo-settings.toml` (seven `DEMO_*` settings) and `.runtime/presentation-access.txt` (random operator code). It stores the destination hash, not the address. Keep both files private; hashes of email addresses are still sensitive configuration.
+3. Merge the generated settings into the private Cloud Secrets editor, preserving the other settings and `AUTHORIZED_TEST_EMAIL`. `DEMO_EMAIL_DESTINATION_SHA256` is now optional: omit it, or retain the generated hash only if it matches that inbox. Conflicting values, an invalid address, or an explicitly empty `AUTHORIZED_TEST_EMAIL` disable presentation email. Existing hash-only configurations remain supported when `AUTHORIZED_TEST_EMAIL` is absent. Saving secrets may restart the app. The window starts when the helper runs, so finish configuration promptly. Never reuse an old grant ID for a new window. A deliberate new authorization uses the helper's `--replace` option.
 4. Open https://visaguard-ai.streamlit.app/?view=presentation directly. Enter the private operator code from `presentation-access.txt` in the password field. There is no operator link in ordinary navigation and no token in the URL. Configure fictional admission dates if needed, opt into email, enter the approved inbox, give consent and request the code. Enter the received OTP in **that same session**. Verify, explicitly request the test reminder, and independently confirm it arrived. Date/day details are off by default and must be opted into in Advanced settings.
 5. Afterward use Privacy → Delete my data (or confirm departure), and set `DEMO_EMAIL_ENABLED = false` in Cloud Secrets. Clear the expired grant settings when no longer needed. Locally remove the private helper files when the owner no longer needs them. Delivered email cannot be recalled.
+
+Required settings for the new recipient configuration:
+
+| Streamlit Secret | Value |
+| --- | --- |
+| `AUTHORIZED_TEST_EMAIL` | The one permitted inbox, supplied privately |
+| `RESEND_API_KEY` | Existing Resend key |
+| `RESEND_FROM` | Existing permitted sender |
+| `DEMO_EMAIL_ENABLED` | `true` during the authorized presentation |
+| `DEMO_EMAIL_SPENDING_AUTHORIZED` | `true` only after authorizing provider cost |
+| `DEMO_OPERATOR_TOKEN_SHA256` | Operator-code hash from the helper |
+| `DEMO_EMAIL_GRANT_ID` | New grant identifier from the helper |
+| `DEMO_EMAIL_STARTS_AT` | Helper-generated UTC start |
+| `DEMO_EMAIL_EXPIRES_AT` | Helper-generated UTC expiry, no more than 30 minutes later |
+
+The operator code and OTP remain separate. An inbox alone does not enable ordinary public sending. The authorized session must still opt into email, consent to verification, verify the OTP, and explicitly consent to the single test reminder. A confirmed fictional stay is required for the existing test-reminder button. Calendar exports and reminder scheduling are unchanged.
 
 The server validates the operator hash, recipient hash, consent, current window and OTP. Operator attempts are bounded to five per minute per process; OTP guesses to five per grant/process; proof expires in ten minutes. A process-wide lock consumes each of the two send attempts before network I/O, including failure. Changing browser sessions or deleting data does not reset that budget. No automatic retry occurs.
 

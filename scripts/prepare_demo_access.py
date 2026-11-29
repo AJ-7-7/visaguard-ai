@@ -3,6 +3,7 @@
 import argparse
 import getpass
 import hashlib
+import os
 import secrets
 import sys
 from datetime import UTC, datetime, timedelta
@@ -25,7 +26,11 @@ def main():
     if not (args.authorize_send and args.authorize_cost):
         parser.error("Authorize one verification and one test reminder, including provider cost.")
     try:
-        destination = normalize_email(getpass.getpass("Owner-authorized test inbox (hidden): "))
+        destination = normalize_email(
+            os.environ["AUTHORIZED_TEST_EMAIL"]
+            if "AUTHORIZED_TEST_EMAIL" in os.environ
+            else getpass.getpass("Owner-authorized test inbox (hidden): ")
+        )
     except ValueError:
         parser.error("Enter a valid email address.")
     directory = ROOT / ".runtime"

@@ -140,6 +140,33 @@ def streamlit_secrets() -> dict:
         return {}
 
 
+def presentation_destination(remote: dict, legacy_hash: str) -> str:
+    """Convert the private server recipient setting to the existing scoped hash.
+
+    Never retain the address in Settings or diagnostics. An explicitly empty,
+    invalid or conflicting setting disables delivery instead of widening scope.
+    Existing hash-only grants continue to work when the new setting is absent.
+    """
+    if "AUTHORIZED_TEST_EMAIL" not in remote:
+        return legacy_hash
+    from hmac import compare_digest
+
+    from visaguard.phone import normalize_email
+    from visaguard.providers import destination_hash
+
+    try:
+        address = normalize_email(str(remote["AUTHORIZED_TEST_EMAIL"] or ""))
+    except ValueError:
+        return ""
+    recipient_hash = destination_hash("email", address)
+    if legacy_hash and (
+        not re.fullmatch(r"[a-f0-9]{64}", legacy_hash)
+        or not compare_digest(legacy_hash, recipient_hash)
+    ):
+        return ""
+    return recipient_hash
+
+
 def settings(
     path: Path | None = None, *, environ: dict | None = None, secrets: dict | None = None
 ) -> Settings:
@@ -177,7 +204,9 @@ def settings(
         demo_grant_id=cloud("DEMO_EMAIL_GRANT_ID"),
         demo_starts_at=cloud("DEMO_EMAIL_STARTS_AT"),
         demo_expires_at=cloud("DEMO_EMAIL_EXPIRES_AT"),
-        demo_destination_hash=cloud("DEMO_EMAIL_DESTINATION_SHA256"),
+        demo_destination_hash=presentation_destination(
+            remote, cloud("DEMO_EMAIL_DESTINATION_SHA256")
+        ),
         sms_enabled=yes("SMS_ENABLED"),
         gemini_key=get("GEMINI_API_KEY"),
         gemini_model=get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
