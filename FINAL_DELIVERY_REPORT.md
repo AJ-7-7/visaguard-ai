@@ -1,5 +1,11 @@
 # Post-deployment corrections — VisaGuard AI 0.5.1
 
+## Authorized recipient and spacing follow-up — November 28, 2026
+
+Published **93cfc5e** supports private `AUTHORIZED_TEST_EMAIL` configuration through Streamlit Secrets/server environment, using the existing recipient-hash restriction. Operator authorization, consent, OTP, expiry, one verification plus one test reminder, deletion/attempt accounting and provider idempotency remain intact. **51 focused tests pass**, including actual cloud-entry mocked OTP and reminder flows for both configuration sources. Changed-file Ruff, dependency consistency and secret checks pass. No full local regression was run, as requested; earlier test/coverage results below are historical. No live email was sent; the owner still needs to supply the inbox privately, configure a current grant and confirm receipt. The [deployment guide](docs/deployment/streamlit-cloud.md#optional-authorized-presentation-email) lists all required variables.
+
+Top padding now survives later framework/embed rules and includes a minimum inset plus device safe area. All four local desktop/mobile/direct/iframe checks pass, including a later padding override. Live desktop/mobile notices start at 96px below the 60px header. Fresh prior direct views were already clear at 88px, so the change is spacing hardening, not a claim that clipping was reproduced in those views. Hosted nested iframe startup remains unverified. Calendar, AI, countdown and reminder-schedule implementations were untouched; .env is unchanged. Source support is deployed, while private cloud email configuration/receipt remain owner steps.
+
 ## Assistant relevance follow-up — November 28, 2026
 
 Published **2ea93b8** adds short local refusals for unauthorized requests, practical emergency steps before official guidance, and safe Gemini fallback explanations. **414 tests pass, 94.69% business coverage**, with Ruff, dependency consistency/audits and secret scan passing. Actual normal-app browser acceptance and focused desktop/mobile assistant checks pass with generation and email disabled for the test process. The original input-length safeguards are included; calendar/countdown implementation, design and service security controls are unchanged.

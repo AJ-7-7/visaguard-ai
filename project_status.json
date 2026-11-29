@@ -2,7 +2,7 @@
   "product": "VisaGuard AI",
   "version": "0.5.1",
   "updated_on": "2026-11-28",
-  "status": "assistant_relevance_published_cloud_ai_approval_blocker_verified",
+  "status": "authorized_test_email_support_published_owner_configuration_pending",
   "publicly_deployed": true,
   "publication_audit": {
     "academic_deployment_approved": true,
@@ -21,7 +21,7 @@
     "repository_url": "https://github.com/AJ-7-7/visaguard-ai",
     "anonymous_access_verified": true,
     "postdeployment_update_pushed": true,
-    "postdeployment_commit": "2ea93b8",
+    "postdeployment_commit": "93cfc5e",
     "postdeployment_history_audit": "no_secret_or_genuine_collected_contact_identified"
   },
   "deployment": {
@@ -34,9 +34,9 @@
     "scheduled_infrastructure_validated": false,
     "new_email_sends_this_refinement": 0,
     "public_url": "https://visaguard-ai.streamlit.app/",
-    "cloud_email_demo": "mocked_acceptance_passed_owner_secret_configuration_and_live_receipt_pending",
-    "implementation_commit": "2ea93b8",
-    "cloud_reboot": "automatic_refresh_observed_for_header_email_correction"
+    "cloud_email_demo": "authorized_test_email_mocked_cloud_entry_passed_owner_secrets_and_receipt_pending",
+    "implementation_commit": "93cfc5e",
+    "cloud_reboot": "automatic_update_observed_notice_top_96px"
   },
   "real_data_enabled": true,
   "external_ai_enabled": false,
@@ -44,11 +44,10 @@
   "live_generation_tested": false,
   "live_message_delivery_tested": true,
   "tests": {
-    "passed": 414,
+    "scope": "changed_recipient_configuration_and_existing_email_gate_regressions",
+    "passed": 51,
     "failed": 0,
-    "business_logic_statement_coverage_percent": 94.69,
-    "covered_statements": 1908,
-    "total_statements": 2015
+    "coverage_rerun": false
   },
   "checks": {
     "ruff_lint": "passed",
@@ -135,10 +134,10 @@
     "notification_fallback": "source_approved_English"
   },
   "phase1_checkpoint": "73f3326",
-  "implementation_checkpoint": "5858c01",
+  "implementation_checkpoint": "cac554d",
   "git_history_command": "git log --oneline -4",
   "launch_command": ".\\.venv\\Scripts\\python.exe -m streamlit run app.py --server.address=127.0.0.1",
-  "next_action": "Owner privately reviews cloud public-audience approval and billing eligibility before any authorized live generation test.",
+  "next_action": "Owner privately adds AUTHORIZED_TEST_EMAIL, existing Resend credentials and a current authorized presentation grant; verifies receipt in the same session.",
   "external_actions": [
     "resend_sender_and_domain_review",
     "TLS_data_database_and_independent_key_lifecycle",
@@ -202,5 +201,41 @@
     "deployed_mobile_overflow": false,
     "github_quality": "passed_for_2ea93b8",
     "github_quality_url": "https://github.com/AJ-7-7/visaguard-ai/actions/runs/46210456262"
+  },
+  "previous_full_regression": {
+    "passed": 414,
+    "failed": 0,
+    "business_logic_statement_coverage_percent": 94.69,
+    "covered_statements": 1908,
+    "total_statements": 2015
+  },
+  "authorized_test_email_correction": {
+    "github_commit": "93cfc5e",
+    "pushed": true,
+    "configuration_sources": [
+      "Streamlit_Secrets",
+      "server_environment"
+    ],
+    "recipient_retained_in_settings": "normalized_hash_only",
+    "legacy_hash": "optional_must_match_if_present",
+    "targeted_tests_passed": 51,
+    "full_local_suite_rerun": false,
+    "mocked_verification_and_reminder": "passed_both_configuration_sources",
+    "new_live_email_sends": 0,
+    "owner_private_configuration": "pending",
+    "header_before_px": 88,
+    "header_after_px": 96,
+    "header_bottom_px": 60,
+    "local_header_layouts": "desktop_mobile_direct_iframe_and_later_style_override_passed",
+    "deployed_header_layouts": "desktop_mobile_direct_passed",
+    "hosted_nested_iframe": "startup_unverified",
+    "unchanged": [
+      "calendar",
+      "AI_assistant",
+      "countdown",
+      "reminder_schedule",
+      "email_authorization_and_attempt_limits"
+    ],
+    "user_env_unchanged": true
   }
 }
