@@ -170,14 +170,14 @@ def overview(session, now):
         f'<div class="countdown {tone}"><div><span class="pill">{escaped(result.status)}</span>'
         f'<div class="count-number">{abs(result.remaining_days)}<span>{escaped(label)}</span></div>'
         f'</div><div class="count-date"><span>{escaped(tr("recorded_date"))}</span>'
-        f"<strong>{result.deadline:%B %d, %Y}</strong><small>Confirmed by you Â· "
+        f"<strong>{result.deadline:%B %d, %Y}</strong><small>Confirmed by you · "
         "verify against your official record</small></div></div>",
         unsafe_allow_html=True,
     )
     today = now.astimezone(ZoneInfo(admission.timezone)).date()
     st.progress(1 - result.elapsed_fraction, text="Remaining share of your recorded stay")
     st.caption(
-        f"Total authorized stay (from your record): {(admission.admit_until - admission.arrival).days} days Â· Elapsed days since arrival: {max(0, (today - admission.arrival).days)}"
+        f"Total authorized stay (from your record): {(admission.admit_until - admission.arrival).days} days · Elapsed days since arrival: {max(0, (today - admission.arrival).days)}"
     )
     payload = tracking(session, now)
     jobs = (
@@ -212,7 +212,7 @@ def overview(session, now):
                 next_due.astimezone(ZoneInfo(admission.timezone)).strftime("%b %d, %H:%M")
                 if next_due
                 else tr("not_scheduled"),
-                "Calendar preview Â· email not scheduled"
+                "Calendar preview · email not scheduled"
                 if preview
                 else "Paused"
                 if payload and payload["state"] == "paused"
@@ -364,8 +364,8 @@ def requirements(session, now):
     for source in sources:
         with st.expander(source["title"]):
             st.write(source["summary"])
-            st.link_button(source["agency"] + " Â· Official source", source["url"])
-            st.caption(f"{review_label(source, now.date())} Â· reviewed {source['reviewed_on']}")
+            st.link_button(source["agency"] + " · Official source", source["url"])
+            st.caption(f"{review_label(source, now.date())} · reviewed {source['reviewed_on']}")
             st.caption(source["limitations"])
 
 
@@ -417,7 +417,7 @@ def assistant(session, now):
         with st.chat_message("user"):
             st.write(turn["question"])
         answer = turn["answer"]
-        if answer.mode == "Your recorded stay Â· calculated locally":
+        if answer.mode == "Your recorded stay · calculated locally":
             answer = recorded_deadline_answer(session.data.get("admission"), now)
         with st.chat_message("assistant"):
             st.write(answer.text)
@@ -425,7 +425,7 @@ def assistant(session, now):
             if answer.sources:
                 with st.expander(tr("sources")):
                     for source in answer.sources:
-                        st.link_button(source["agency"] + " Â· " + source["title"], source["url"])
+                        st.link_button(source["agency"] + " · " + source["title"], source["url"])
                         st.caption(f"Reviewed {source['reviewed_on']}")
 
 
@@ -554,9 +554,9 @@ def channel_panel(session, service, payload, name, now):
         existing = payload["channels"].get(name)
         if existing and existing["verified"]:
             st.success(
-                "Email verified Â· reminders ready"
+                "Email verified · reminders ready"
                 if service.live
-                else "Email verified Â· demonstration only"
+                else "Email verified · demonstration only"
             )
             attempted = [job for job in existing["jobs"] if job["attempts"]]
             latest = attempted[-1] if attempted else None
@@ -998,7 +998,7 @@ def scheduled_reminders(session, now):
     admission = session.data.get("admission")
     service, _ = services()
     if not service.live:
-        st.caption("Email preview Â· no real messages are sent in this demo.")
+        st.caption("Email preview · no real messages are sent in this demo.")
     with st.expander("Calendar reminders"):
         st.caption("Save reminders to your calendar. No email address is needed.")
         if admission and not admission.tracking_problem():
@@ -1026,7 +1026,7 @@ def scheduled_reminders(session, now):
             st.rerun()
     if payload:
         service, owner = session.reminder_binding
-        st.caption("Tracking " + payload["state"] + " Â· auto-delete " + payload["expires"][:10])
+        st.caption("Tracking " + payload["state"] + " · auto-delete " + payload["expires"][:10])
         a, b, c = st.columns(3)
         if a.button(tr("resume" if payload["state"] == "paused" else "pause"), width="stretch"):
             service.set_paused(*owner, payload["state"] != "paused", now)

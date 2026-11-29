@@ -1,5 +1,17 @@
 # Version 0.5.1 publication audit
 
+## Post-deployment update — November 28, 2026
+
+The owner authorized the post-deployment corrections. Commit `6bef312` is published on existing `main`, retaining the owner's preceding `d69d4b8` dev-container commit and all public history. Anonymous GitHub access confirms the repository is public and the commit is current. No original development history was pushed or rewritten.
+
+The full four-commit public history was rescanned, including exact local credential values in memory and extracted PDF text. No credential, genuine collected contact, forbidden runtime file or populated secret was identified. The only non-reserved address matches are two occurrences of Resend's documented sample sender and one intentionally malformed header-injection test fixture in `tests/unit/test_phase2_scheduling_phone.py`. That exact fixture was explicitly classified before pushing; an initial approval-review rejection for its unclassified state was resolved by examining its source context. No secret values or genuine contact values were printed. Historical image blobs are unchanged from the OCR review below.
+
+`.env`, nested populated Streamlit secrets and private grant/runtime files remain ignored and untracked; `.env` content is unchanged. Current regression is **334 passing tests, 94.37% business statement coverage**, with Ruff, consistency, secret scan and runtime/development vulnerability audits passing. Desktop and mobile/iframe acceptance pass against the actual local public entry.
+
+The updated public entry keeps ordinary messaging blocked. The superseding owner request permits only the separately configured, expiring operator email grant described in the [current Cloud guide](../deployment/streamlit-cloud.md). Current publication/deployment status is in the [delivery report](../../FINAL_DELIVERY_REPORT.md). The initial audit below is historical; its no-cloud-email and hosting-pending statements describe that earlier snapshot.
+
+## Initial publication audit (historical)
+
 November 28, 2026. Academic prototype deployment is approved. The owner explicitly authorized creating and publishing the public personal repository; source publication succeeded at [AJ-7-7/visaguard-ai](https://github.com/AJ-7-7/visaguard-ai), branch `main`. No feature code, provider or architecture changed during this audit.
 
 ## Publication decision

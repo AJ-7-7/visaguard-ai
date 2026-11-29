@@ -11,7 +11,20 @@ from datetime import datetime, timedelta
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
-from playwright.sync_api import expect, sync_playwright
+from playwright.sync_api import Error, expect, sync_playwright
+
+
+def application_frame(page):
+    """Community Cloud can wrap the app in its own iframe, including inside embeds."""
+    for _ in range(450):
+        for frame in page.frames:
+            try:
+                if frame.get_by_role("heading", name="My stay", exact=True).is_visible():
+                    return frame
+            except Error:
+                continue  # A startup/redeployment frame may have been replaced.
+        page.wait_for_timeout(200)
+    raise AssertionError("The application did not finish loading within 90 seconds.")
 
 
 def main():
@@ -75,6 +88,7 @@ def main():
         else:
             page.goto(args.url)
             surface = page
+        surface = application_frame(page)
         expect(surface.get_by_role("heading", name="My stay", exact=True)).to_be_visible()
         assert all(
             not item.input_value()
@@ -178,8 +192,9 @@ def main():
         second = browser.new_context()
         other = second.new_page()
         other.goto(args.url)
-        expect(other.get_by_role("heading", name="My stay", exact=True)).to_be_visible()
-        expect(other.locator(".count-number")).to_have_count(0)
+        other_surface = application_frame(other)
+        expect(other_surface.get_by_role("heading", name="My stay", exact=True)).to_be_visible()
+        expect(other_surface.locator(".count-number")).to_have_count(0)
         second.close()
         nav("Reminders")
         expect(

@@ -18,7 +18,7 @@ The existing private launcher remains available for a separately authorized loop
 
 ## Streamlit settings and complete secrets template
 
-Keep repository **AJ-7-7/visaguard-ai**, branch **main**, entry **cloud_app.py**, Python **3.13** and app URL **visaguard-ai.streamlit.app**. Existing deployments normally update after a main-branch push. If the previous UI remains, use Manage app → Reboot.
+Keep repository **AJ-7-7/visaguard-ai**, branch **main**, entry **cloud_app.py**, Python **3.13** and app URL **visaguard-ai.streamlit.app**. Existing deployments normally update after a main-branch push. The post-push HTTPS check still observed the previous UI. Use **Manage app → Reboot**, then verify that saving dates opens Reminders and the old new-tab button is absent. If it remains old, confirm this exact repository/branch/entry in the deployment dashboard before retrying.
 
 The complete root-level TOML is [deployment/secrets.example.toml](../../deployment/secrets.example.toml). Copy its keys into the app's private Settings → Secrets editor, supplying credentials privately. For an existing deployment, **merge missing keys and retain existing working Gemini values**; do not replace them with template blanks. Never upload `.env` or commit populated secrets. Keep `PUBLIC_APP_BASE_URL = "https://visaguard-ai.streamlit.app"`.
 
