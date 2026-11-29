@@ -171,7 +171,7 @@
     "header_bottom_px": 60,
     "local_layout": "desktop_mobile_direct_and_iframe_passed",
     "deployed_layout": "desktop_mobile_direct_passed; iframe_startup_unverified",
-    "cloud_secrets_and_OTP": "actual_cloud_entry_with_mocked_HTTP_passed",
+    "presentation_verification": "actual_cloud_entry_with_mocked_HTTP_passed",
     "targeted_email_tests_passed": 32,
     "new_live_email_sends": 0,
     "normal_app_browser": "passed_with_existing_AI_fallback",
