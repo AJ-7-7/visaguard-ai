@@ -1,5 +1,9 @@
 # Post-deployment corrections — VisaGuard AI 0.5.1
 
+## Header and presentation follow-up — November 28, 2026
+
+Published correction **b6d2f12** fixes the clipped classroom notice and explains why presentation email verification is unavailable. The live desktop/mobile notice now starts at 88px below the 60px header; all four local direct/iframe layout checks pass. Hosted iframe startup remains unverified. **345 tests pass, 94.37% business coverage**, with lint/format, secret scan, dependency consistency and both vulnerability audits passing. Actual cloud-entry tests verify the complete server-secret/operator/consent/OTP path through mocked HTTP, including unavailable states and unchanged global attempt limits. No live email was sent. The ordinary app browser regression also passes; existing AI fallback was used. Calendar/countdown/AI implementation and security controls were not changed, and existing uncommitted AI work was excluded from publication. See PROJECT_STATUS.md for the current correction evidence. Earlier phase results below are historical.
+
 November 28, 2026. Public entry: **cloud_app.py**. Repository: [AJ-7-7/visaguard-ai](https://github.com/AJ-7-7/visaguard-ai). App: https://visaguard-ai.streamlit.app/.
 
 - Confirmed dates → Reminders → Finish or Skip → Overview. Editing dates preserves preferences. Correct countdown calculations remain; the redundant explanation/new-tab button are removed.
