@@ -1,6 +1,5 @@
 """Server-authorized test email; no durable contacts, jobs or open public relay."""
 
-import hashlib
 import re
 import secrets
 import threading
@@ -18,6 +17,7 @@ class DemoEmailManager:
         self.lock = threading.RLock()
         self.used = set()
         self.guesses = 0
+        self._reference = secrets.token_hex(16)
 
     def ready(self):
         c = self.config
@@ -37,9 +37,9 @@ class DemoEmailManager:
 
     @property
     def reference(self):
-        return hashlib.sha256(
-            ("visaguard-email-test:" + self.config.demo_destination_hash).encode()
-        ).hexdigest()[:32]
+        # Stable within one running process, unique for a new authorized test window.
+        # Prevent provider idempotency collisions with a different OTP after a restart.
+        return self._reference
 
 
 class DemoAuthority:
