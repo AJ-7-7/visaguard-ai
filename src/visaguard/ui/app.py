@@ -792,7 +792,9 @@ def presentation_access(session):
     heading("Presentation access", "Authorize this session for the classroom email demonstration.")
     manager = demo_email_manager(settings())
     if not manager.ready():
-        st.info("Presentation access is unavailable.")
+        st.info(
+            "Presentation email is unavailable. Ask the app owner to check the email settings and active presentation window."
+        )
         return
     if st.session_state.pop("operator_denied", False):
         st.error("Presentation access was not authorized. Try again later.")
@@ -849,9 +851,30 @@ def cloud_email_panel(session, now, admission, prefs):
                 key="consent_email",
             )
             st.caption("Email not verified")
-            if authority and destination and not permitted:
-                st.info("Email delivery is unavailable for this address.")
             available = permitted and "verify" not in authority.manager.used
+            if not authority:
+                if demo_email_manager(settings()).ready():
+                    st.info("Authorize presentation access in this session to verify an email.")
+                else:
+                    st.info(
+                        "Email verification is unavailable. The app owner must enable a current presentation email session."
+                    )
+            elif not authority.active or not authority.manager.ready():
+                st.info(
+                    "Presentation email access has expired or is unavailable. Ask the presenter for new access."
+                )
+            elif "verify" in authority.manager.used:
+                st.info(
+                    "This presentation's verification email was already attempted. Use the original session or ask the presenter for new access."
+                )
+            elif not destination:
+                st.info("Enter the authorized presentation email address to request a code.")
+            elif not permitted:
+                st.info(
+                    "Email verification is unavailable for this address. Use the authorized inbox."
+                )
+            elif not (opted_in and consent):
+                st.info("Select Email notifications and agree to the email test to request a code.")
             if st.button(
                 "Send verification code", disabled=not (available and opted_in and consent)
             ):
