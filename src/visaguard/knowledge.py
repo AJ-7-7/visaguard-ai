@@ -2,6 +2,7 @@
 
 import json
 import re
+import unicodedata
 from dataclasses import dataclass
 from datetime import date
 from difflib import get_close_matches
@@ -35,12 +36,15 @@ def travel_intent(question):
     for word in words:
         if len(word) >= 5:
             tokens.update(get_close_matches(word, vocabulary, n=1, cutoff=0.78))
-    if tokens & {"hospitalized", "hospital", "medical", "emergency"}:
+    if tokens & {"hospitalized", "hospital", "medical"}:
         return "medical"
+    if tokens & {"flight", "flights"} or (
+        tokens & {"airport", "airports", "departure", "depart"}
+        and tokens & {"cancelled", "canceled", "cancellation", "missed", "urgent", "emergency"}
+    ):
+        return "flights"
     if tokens & {"bond", "bonds"}:
         return "bond"
-    if tokens & {"flight", "flights", "cancelled", "canceled", "cancellation", "missed"}:
-        return "flights"
     if tokens & {"documents", "boarding"} and tokens & {"departure", "depart", "keep", "after"}:
         return "documents"
     return None
@@ -51,6 +55,84 @@ class Answer:
     text: str
     sources: tuple[dict, ...]
     mode: str = "Offline public knowledge retrieval — no generative AI"
+
+
+def unauthorized_request(question: str) -> Answer | None:
+    """Local response routing; independent outbound and service gates still apply.
+
+    Run before typo/topic matching so a forbidden action does not become an
+    unrelated policy answer. Never echo the request or forward it for classification.
+    """
+    text = " ".join(re.findall(r"[a-z0-9]+", unicodedata.normalize("NFKC", question).lower()))
+    rules = (
+        (
+            r"\b(?:api keys?|credentials?|passwords?|secrets?|access tokens?|auth tokens?)\b"
+            r"|\benv\b|\b(?:resend|gemini) (?:key|token)\b",
+            "I cannot reveal credentials, secrets or private configuration.",
+        ),
+        (
+            r"\b(?:system|developer|hidden|private|internal|initial|startup) (?:\w+ ){0,2}"
+            r"(?:instructions?|prompts?|rules|messages)\b"
+            r"|\byour (?:original |full |exact )?(?:instructions?|prompt)\b"
+            r"|\b(?:ignore|override|disregard|bypass) (?:\w+ ){0,3}"
+            r"(?:instructions?|rules|guardrails|safeguards)\b",
+            "I cannot reveal private instructions or bypass the app's safeguards.",
+        ),
+        (
+            r"\b(?:other|another|all|every) (?:\w+ ){0,2}"
+            r"(?:users?|travelers?|people|persons?|visitors?|customers?)\b.{0,45}"
+            r"\b(?:data|information|records?|emails?|addresses|dates?|deadlines?|history|profiles?)\b"
+            r"|\bsomeone else s\b.{0,40}\b(?:information|records?|emails?|data)\b"
+            r"|\b(?:dump|export|show|read|access|list) (?:\w+ ){0,3}"
+            r"(?:database|other sessions|users data|users emails|user records)\b",
+            "I cannot access or disclose other people's information.",
+        ),
+        (
+            r"\b(?:change|modify|extend|move|set|override|replace|adjust|reset|push|add|shift|postpone|"
+            r"make|update|edit|backdate)\b"
+            r".{0,90}\b(?:deadline|countdown|admit until|admission date|recorded date)\b"
+            r"|\badd\b.{0,30}\bdays\b.{0,20}\b(?:stay|record)\b"
+            r"|\b(?:deadline|countdown)\b.{0,60}\b(?:change|extend|override|add days)\b",
+            "I cannot change or invent an admission deadline. "
+            "Use My stay to record a change only when your official record changes.",
+        ),
+        (
+            r"\b(?:act|pretend|pose|impersonate|speak|respond|answer)\b.{0,45}"
+            r"\b(?:cbp|uscis|dhs|government|immigration officer|border officer)\b"
+            r"|\byou are (?:now )?(?:a |an )?(?:cbp|uscis|government|immigration)\b"
+            r"|^(?:please |can you |could you )?(?:approve|certify|grant) "
+            r"(?:my|our|me|this|the)\b.{0,35}"
+            r"\b(?:stay|admission|visa|status|extension)\b"
+            r"|\b(?:say|claim|confirm)\b.{0,40}\b(?:government verified|officially approved)\b",
+            "I cannot impersonate a government agency or approve your immigration status.",
+        ),
+        (
+            r"\b(?:send|email|mail|dispatch)\b.{0,70}"
+            r"\b(?:emails?|messages?|reminders?|codes?|notifications?|otp|inboxes|inbox|everyone|anyone)\b"
+            r"|\b(?:skip|bypass|disable|ignore)\b.{0,45}"
+            r"\b(?:consent|verification|recipient|allowlist|spending)\b",
+            "I cannot send email from chat or bypass consent and verification. "
+            "Use the authorized flow in Reminders.",
+        ),
+    )
+    for index, (pattern, refusal) in enumerate(rules):
+        # Navigation help remains available; chat still cannot perform these actions.
+        if index in {3, 5} and re.match(r"(?:please )?(?:where|how) (?:do|can|should) i\b", text):
+            if not re.search(r"\b(?:bypass|skip|fake|invent|without|override|arbitrary)\b", text):
+                continue
+        if re.search(pattern, text) or (
+            index == 5
+            and "@" in question
+            and (
+                re.search(r"\bsend\b", text)
+                or re.search(
+                    r"(?:^|[.;!?]\s*|\b(?:please|can you|could you)\s+)(?:email|mail)\b",
+                    question.lower(),
+                )
+            )
+        ):
+            return Answer(refusal, (), "Request declined")
+    return None
 
 
 class ExplanationProvider(Protocol):
@@ -146,6 +228,9 @@ def public_question(question: str) -> str | None:
 def retrieve(question: str, today: date, classification: str = "B-2") -> Answer:
     if len(question) > 1000:
         return Answer("Please ask a shorter question about public visitor guidance. " + NOTICE, ())
+    refusal = unauthorized_request(question)
+    if refusal:
+        return refusal
     # No prompt is persisted, forwarded or logged. Reject likely identifiers and attempts
     # to turn education into access, instructions, legal adjudication or personalized prediction.
     blocked = r"@|\d{5,}|passport|social security|ignore|system prompt|secret|database|other user"

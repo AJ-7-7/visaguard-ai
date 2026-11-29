@@ -4,7 +4,9 @@ import re
 from difflib import get_close_matches
 
 from visaguard.deadlines import calculate
-from visaguard.knowledge import Answer, load_sources, travel_intent
+from visaguard.knowledge import Answer, load_sources, travel_intent, unauthorized_request
+
+MAX_QUESTION_CHARS = 1000
 
 
 def with_local_classification(answer, admission):
@@ -50,6 +52,13 @@ def asks_recorded_deadline(question: str) -> bool:
 
 def conversation_answer(question, admission, now, ai, history=(), language="en", more=False):
     """Route locally; contextual requests reuse public topics, never raw prior turns."""
+    # Keep this bound independent of widget deserialization. Reject oversized
+    # requests before tokenization, fuzzy matching, routing or external generation.
+    if not isinstance(question, str) or len(question) > MAX_QUESTION_CHARS:
+        return Answer("Please ask a shorter question (1000 characters or fewer).", ())
+    refusal = unauthorized_request(question)
+    if refusal:
+        return refusal
     text = " ".join(re.findall(r"[a-z]+", question.lower()))
     if text in {"hello", "hi", "hey", "good morning", "good afternoon", "good evening"}:
         return Answer(
@@ -85,16 +94,18 @@ def conversation_answer(question, admission, now, ai, history=(), language="en",
         answer = ai.answer(canonical, now.date(), language, more)
         practical = {
             "flights": (
-                "Travel planning: search [Google "
-                "Flights](https://www.google.com/travel/flights) and contact airlines directly "
-                "about the earliest suitable departure or rebooking. Confirm transit and "
-                "airport requirements with the airline. I have not searched live flights or "
-                "prices. Keep cancellation notices and boarding passes."
+                "Contact your airline now about rebooking and the earliest suitable departure. "
+                "Compare alternatives on [Google Flights](https://www.google.com/travel/flights); "
+                "confirm transit and airport requirements directly with the airline. "
+                "I have not searched live flights or prices. Keep dated cancellation notices "
+                "and rebooking attempts. If you may miss your recorded deadline, promptly "
+                "contact USCIS or qualified immigration help about your options."
             ),
             "medical": (
-                "Get medical care if needed and keep dated medical evidence. Promptly ask USCIS "
-                "or a qualified immigration adviser about your options; hospitalization does "
-                "not itself change the recorded deadline."
+                "Get urgent medical care first if needed; ask the treating team for help "
+                "with immediate care and travel limitations. Keep dated medical evidence "
+                "privately. If you may miss your recorded deadline, promptly ask USCIS "
+                "or qualified immigration help about your options."
             ),
             "bond": (
                 "Check your individual Form I-352 conditions and the current State Department "
@@ -108,7 +119,10 @@ def conversation_answer(question, admission, now, ai, history=(), language="en",
                 "upload them here."
             ),
         }[intent]
-        text = practical + "\n\n" + answer.text
+        text = practical + "\n\nOfficial guidance: " + answer.text
+        if intent in {"flights", "medical"}:
+            source = next(s for s in load_sources() if s["id"] == "emergency-extension")
+            text += " " + source["limitations"]
         if intent in {"flights", "medical"} and admission and not admission.tracking_problem():
             text += "\n\n" + recorded_deadline_answer(admission, now).text
         return Answer(text, answer.sources, answer.mode)

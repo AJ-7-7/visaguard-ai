@@ -64,6 +64,23 @@ class Settings:
         )
 
     @property
+    def ai_blockers(self) -> tuple[str, ...]:
+        """States only, for diagnostics; never infer approval from a working key."""
+        return tuple(
+            reason
+            for blocked, reason in (
+                (not self.gemini_key, "missing_api_key"),
+                (not self.gemini_free_confirmed, "free_tier_not_confirmed"),
+                (not self.gemini_terms_confirmed, "terms_not_confirmed"),
+                (
+                    self.public_mode and not self.gemini_public_approved,
+                    "public_audience_not_approved",
+                ),
+            )
+            if blocked
+        )
+
+    @property
     def scheduled_ready(self) -> bool:
         return bool(
             not self.public_mode

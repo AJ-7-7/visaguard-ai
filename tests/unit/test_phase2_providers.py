@@ -222,7 +222,9 @@ def test_gemini_bad_response_falls_back(payload):
 def test_gemini_cost_rate_and_staleness_gates():
     client, calls = fake_ai(failure=True)
     ai = GeminiAssistant(Settings(gemini_key="fake"), client)
-    assert ai.answer("visa expiration", date(2026, 11, 28)).mode == "Public source summary"
+    assert (
+        "free-tier confirmation required" in ai.answer("visa expiration", date(2026, 11, 28)).mode
+    )
     assert not calls
     config = Settings(gemini_key="fake", gemini_free_confirmed=True, gemini_terms_confirmed=True)
     ai = GeminiAssistant(config, client, clock=lambda: 42)

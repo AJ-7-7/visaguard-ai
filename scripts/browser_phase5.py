@@ -77,7 +77,8 @@ def main():
             page.get_by_role("button", name="Save my stay", exact=True).click()
             settled()
             skip = page.get_by_role("button", name="Skip for now", exact=True)
-            if skip.is_visible():
+            if days == 90:
+                expect(skip).to_be_visible(timeout=25000)
                 skip.click()
                 settled()
             expect(page.get_by_role("heading", name="Overview", exact=True)).to_be_visible()

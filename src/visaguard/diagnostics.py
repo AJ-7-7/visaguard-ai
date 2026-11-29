@@ -18,6 +18,9 @@ def inspect_config(config: Settings) -> dict:
             "generation": "enabled" if config.ai_enabled else "restricted",
             "free_tier_confirmed": config.gemini_free_confirmed,
             "terms_confirmed": config.gemini_terms_confirmed,
+            "public_mode": config.public_mode,
+            "public_audience_approved": config.gemini_public_approved,
+            "blockers": list(config.ai_blockers),
             "authentication": "not checked",
         },
         "resend": {

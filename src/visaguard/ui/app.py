@@ -6,8 +6,12 @@ from zoneinfo import ZoneInfo, available_timezones
 
 import streamlit as st
 
-from visaguard.ai import GeminiAssistant
-from visaguard.assistant_routing import conversation_answer, recorded_deadline_answer
+from visaguard.ai import GeminiAssistant, configuration_blocker
+from visaguard.assistant_routing import (
+    MAX_QUESTION_CHARS,
+    conversation_answer,
+    recorded_deadline_answer,
+)
 from visaguard.calendar import calendar_export
 from visaguard.config import settings
 from visaguard.deadlines import calculate
@@ -374,6 +378,8 @@ def assistant(session, now):
     st.caption(
         "Ask a general question. Keep names, contact details and personal records out of the chat."
     )
+    if blocker := configuration_blocker(settings()):
+        st.caption(f"Public source summaries are active: {blocker}.")
     topics = {
         "My deadline": "When should I leave the United States?",
         "Visa and I-94": "visa expiration admission deadline",
@@ -389,7 +395,10 @@ def assistant(session, now):
         if cols[index % 3].button(label, width="stretch"):
             selected = question
     more = st.toggle(tr("more_details"))
-    question = st.chat_input("Ask about public visitor guidance", max_chars=1000)
+    question = st.chat_input("Ask about public visitor guidance", max_chars=MAX_QUESTION_CHARS)
+    if question and len(question) > MAX_QUESTION_CHARS:
+        st.warning("Please keep your question to 1000 characters or fewer.")
+        question = None  # Never retain the rejected text in conversation history.
     if question or selected:
         _, ai = services()
         with st.spinner("Preparing your answer…"):
