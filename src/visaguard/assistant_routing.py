@@ -1,17 +1,17 @@
-
 """Route private calculations locally and public policy questions to Gemini."""
 
 import re
 from difflib import get_close_matches
 
+from visaguard.app_guidance import app_help
 from visaguard.deadlines import calculate
 from visaguard.knowledge import (
     Answer,
     load_sources,
+    safe_public_question,
     travel_intent,
     unauthorized_request,
 )
-
 
 MAX_QUESTION_CHARS = 1000
 
@@ -25,10 +25,8 @@ def with_local_classification(answer, admission):
         or not {
             "visitor-requirements",
             "visitor-activities",
-        } & {
-            source["id"]
-            for source in answer.sources
         }
+        & {source["id"] for source in answer.sources}
     ):
         return answer
 
@@ -38,21 +36,14 @@ def with_local_classification(answer, admission):
             "business activities, such as meetings or "
             "contract negotiations."
         ),
-        "B-2": (
-            "Your recorded B-2 class covers activities "
-            "such as tourism and family visits."
-        ),
+        "B-2": ("Your recorded B-2 class covers activities such as tourism and family visits."),
     }.get(admission.classification)
 
     if not guidance:
         return answer
 
     source = next(
-        (
-            item
-            for item in load_sources()
-            if item["id"] == "visitor-activities"
-        ),
+        (item for item in load_sources() if item["id"] == "visitor-activities"),
         None,
     )
 
@@ -99,9 +90,7 @@ def asks_recorded_deadline(question: str) -> bool:
 
     normalized = " ".join(words)
 
-    raw = " ".join(
-        re.findall(r"[a-z0-9]+", question.lower())
-    )
+    raw = " ".join(re.findall(r"[a-z0-9]+", question.lower()))
 
     if re.search(
         r"\b(?:extension|extend|renew|apply|application|"
@@ -123,8 +112,7 @@ def asks_recorded_deadline(question: str) -> bool:
     )
 
     return any(
-        re.search(pattern, raw, re.I)
-        or re.search(pattern, normalized, re.I)
+        re.search(pattern, raw, re.I) or re.search(pattern, normalized, re.I)
         for pattern in patterns
     )
 
@@ -140,13 +128,9 @@ def conversation_answer(
 ):
     """Protect private information while preserving the user's policy question."""
 
-    if (
-        not isinstance(question, str)
-        or len(question) > MAX_QUESTION_CHARS
-    ):
+    if not isinstance(question, str) or len(question) > MAX_QUESTION_CHARS:
         return Answer(
-            "Please ask a shorter question "
-            "(1000 characters or fewer).",
+            "Please ask a shorter question (1000 characters or fewer).",
             (),
         )
 
@@ -198,8 +182,7 @@ def conversation_answer(
         "okay",
     }:
         return Answer(
-            "You're welcome. Let me know if you have "
-            "another question.",
+            "You're welcome. Let me know if you have another question.",
             (),
             "VisaGuard assistant",
         )
@@ -229,17 +212,9 @@ def conversation_answer(
         "why",
         "what does that mean",
     }:
-        previous = (
-            history[-1].get("answer")
-            if history
-            else None
-        )
+        previous = history[-1].get("answer") if history else None
 
-        if (
-            previous
-            and previous.mode
-            == "Your recorded stay · calculated locally"
-        ):
+        if previous and previous.mode == "Your recorded stay · calculated locally":
             answer = recorded_deadline_answer(
                 admission,
                 now,
@@ -258,10 +233,7 @@ def conversation_answer(
             )
 
         if previous and previous.sources:
-            public_titles = " ".join(
-                source["title"]
-                for source in previous.sources
-            )
+            public_titles = " ".join(source["title"] for source in previous.sources)
 
             answer = ai.answer(
                 "Explain " + public_titles,
@@ -276,13 +248,13 @@ def conversation_answer(
             )
 
         return Answer(
-            (
-                "Which part would you like me to explain "
-                "in more detail?"
-            ),
+            ("Which part would you like me to explain in more detail?"),
             (),
             "VisaGuard assistant",
         )
+
+    if guidance := app_help(question, now.date()):
+        return guidance
 
     intent = travel_intent(question)
 
@@ -300,11 +272,20 @@ def conversation_answer(
         if answer.mode == "Request declined":
             return answer
 
+        if not answer.sources:
+            source = next(s for s in load_sources() if s["id"] == "emergency-extension")
+            answer = Answer(
+                source["summary"],
+                (source,),
+                "Public source summary",
+            )
+
         if intent == "flights":
             immediate = (
-                "If your flight has been disrupted, contact "
-                "your airline about the earliest suitable "
-                "alternative. Keep dated cancellation and "
+                "Contact your airline now about the earliest suitable "
+                "alternative and compare options on [Google Flights]"
+                "(https://www.google.com/travel/flights). "
+                "I have not searched live flights or prices. Keep dated cancellation and "
                 "rebooking records. If timely departure may "
                 "not be possible, promptly contact USCIS "
                 "or qualified immigration assistance."
@@ -312,8 +293,7 @@ def conversation_answer(
 
         else:
             immediate = (
-                "If you need urgent medical care, seek care "
-                "first. Keep relevant medical evidence "
+                "Get urgent medical care first if needed. Keep relevant medical evidence "
                 "privately. If illness may prevent timely "
                 "departure, promptly contact USCIS or "
                 "qualified immigration assistance."
@@ -322,12 +302,12 @@ def conversation_answer(
         output = immediate
 
         if answer.text:
-            output += "\n\n" + answer.text
+            output += "\n\nOfficial guidance: " + answer.text
 
-        if (
-            admission is not None
-            and not admission.tracking_problem()
-        ):
+        emergency = next(s for s in load_sources() if s["id"] == "emergency-extension")
+        output += " " + emergency["limitations"]
+
+        if admission is not None and not admission.tracking_problem():
             deadline = recorded_deadline_answer(
                 admission,
                 now,
@@ -370,14 +350,25 @@ def conversation_answer(
     # No category receives a predetermined answer.
     # GeminiAssistant applies the existing outbound privacy filter.
 
-    answer = ai.answer(
-        question,
-        now.date(),
-        language,
-        more,
-    )
-
-    return answer
+    # Contextual follow-ups may reuse the previous privacy-approved public question only.
+    # Never forward stored raw turns or recorded dates.
+    followup = re.match(r"^(?:what about|and|but|what if|how about|does that|can that)\b", text)
+    if followup and history:
+        previous = history[-1]
+        old_answer = previous.get("answer")
+        old_question = safe_public_question(previous.get("question", ""))
+        current = safe_public_question(question)
+        if old_answer and old_answer.sources and old_question and current:
+            question = old_question + "; " + current
+    answer = ai.answer(question, now.date(), language, more)
+    if intent == "documents" and answer.mode != "Request declined":
+        answer = Answer(
+            "Keep boarding passes, ticket receipts and relevant departure evidence privately. "
+            "Do not upload sensitive documents.\n\n" + answer.text,
+            answer.sources,
+            answer.mode,
+        )
+    return with_local_classification(answer, admission)
 
 
 def recorded_deadline_answer(admission, now) -> Answer:
@@ -385,10 +376,7 @@ def recorded_deadline_answer(admission, now) -> Answer:
 
     mode = "Your recorded stay · calculated locally"
 
-    if (
-        admission is None
-        or admission.tracking_problem()
-    ):
+    if admission is None or admission.tracking_problem():
         return Answer(
             (
                 "Your recorded deadline needs to be "
@@ -405,9 +393,7 @@ def recorded_deadline_answer(admission, now) -> Answer:
     )
 
     if result.remaining_days > 0:
-        timing = (
-            f"{result.remaining_days} calendar days remain."
-        )
+        timing = f"{result.remaining_days} calendar days remain."
 
     elif result.remaining_days == 0:
         timing = "That date is today."
@@ -423,7 +409,7 @@ def recorded_deadline_answer(admission, now) -> Answer:
         (
             "Your confirmed recorded admission deadline is "
             f"{result.deadline.strftime('%B %d, %Y')}. "
-            f"{timing} Verify your official record before "
+            f"{timing} Based on your confirmed entries. Verify your official record before "
             "making travel decisions."
         ),
         (),

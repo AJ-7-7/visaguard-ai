@@ -49,9 +49,17 @@
       "interview",
       "ds160",
       "visitor",
-      "visa"
+      "visa",
+      "ds160",
+      "photo",
+      "fee",
+      "fees",
+      "consulate",
+      "embassy",
+      "appointment",
+      "renewal"
     ],
-    "summary": "Visitor visa applicants generally need a valid passport, DS-160 confirmation, a qualifying photo and any required fee receipt. An interview is generally required, with limited exceptions. Consular officers may request evidence of the trip purpose, intent to depart and ability to pay trip costs. Follow the relevant embassy or consulate instructions; passport-validity exceptions and application steps can vary.",
+    "summary": "Visitor visa applicants generally need a valid passport, DS-160 confirmation, a qualifying photo and any required fee receipt. An interview is generally required, with limited exceptions. Consular officers may request evidence of the trip purpose, intent to depart and ability to pay trip costs. Follow the relevant embassy or consulate instructions; passport-validity exceptions and application steps can vary. Follow the consulate instructions for the online application, photo, interview, fee and return of documents; the procedure and timing vary.",
     "action": "Check the embassy or consulate instructions and official document checklist before applying. Review whether the trip fits B-1 business or B-2 tourism activities.",
     "limitations": "Meeting a checklist does not guarantee issuance or admission. Application requirements differ from rules during an admitted stay. Do not upload identifying documents to VisaGuard.",
     "review_status": "verified"
@@ -77,9 +85,20 @@
       "school",
       "restrictions",
       "b1",
-      "b2"
+      "b2",
+      "conference",
+      "meetings",
+      "paid",
+      "unpaid",
+      "volunteer",
+      "vacation",
+      "family",
+      "relatives",
+      "treatment",
+      "contract",
+      "performance"
     ],
-    "summary": "B-1 covers specified temporary business activities, such as meetings or contract negotiations. B-2 covers activities such as tourism and family visits. Visitor visas generally do not permit employment or academic study. The State Department distinguishes a short, recreational, non-credit course from academic study.",
+    "summary": "B-1 covers specified temporary business activities, such as meetings or contract negotiations. B-2 covers activities such as tourism and family visits. Visitor visas generally do not permit employment or academic study. The State Department distinguishes a short, recreational, non-credit course from academic study. Visitor tourism can include visiting family, medical treatment or unpaid recreational activities; business visitors may attend conferences or negotiate contracts. Paid employment, professional performances and permanent residence require appropriate authorization.",
     "action": "Compare your planned activity with official guidance and obtain qualified advice when an activity is unclear.",
     "limitations": "A combined B-1/B-2 visa is not proof of the class of admission. This summary does not cover every exception or activity.",
     "review_status": "verified"
@@ -103,9 +122,14 @@
       "retrieval",
       "correction",
       "document",
-      "admit"
+      "admit",
+      "arrival",
+      "dates",
+      "class",
+      "retrieve",
+      "admit-until"
     ],
-    "summary": "CBP's I-94/I-95 website offers retrieval of recent admission records for most admission classes. Travelers should retrieve their own record directly from CBP and resolve errors through official CBP assistance.",
+    "summary": "CBP's I-94/I-95 website offers retrieval of recent admission records for most admission classes. Travelers should retrieve their own record directly from CBP and resolve errors through official CBP assistance. The I-94 records the admission class, most recent entry date and authorized admission end date or notation. The electronic record can be retrieved on the official CBP site.",
     "action": "Open https://i94.cbp.dhs.gov/ yourself. Do not enter government identifiers or credentials into VisaGuard.",
     "limitations": "Official search-index content was reviewed; direct page extraction returned a JavaScript shell. VisaGuard has no government connection and cannot retrieve, authenticate or correct a record.",
     "review_status": "partial"
@@ -129,11 +153,17 @@
       "status",
       "pending",
       "i539",
-      "application"
+      "application",
+      "denied",
+      "denial",
+      "approved",
+      "approval",
+      "receipt",
+      "decision"
     ],
-    "summary": "Form I-539 instructions describe how eligible nonimmigrants request extensions or changes of status. Applications generally must be filed before the current authorized stay expires; eligibility, timing and exceptions require careful review.",
+    "summary": "Form I-539 instructions describe how eligible nonimmigrants request extensions or changes of status. Applications generally must be filed before the current authorized stay expires; eligibility, timing and exceptions require careful review. An application receipt is not an approval. If an application is denied, review the written decision and seek qualified guidance about the effect on the authorized stay; the tracker cannot decide that effect.",
     "action": "Consult current USCIS instructions and qualified assistance before acting. VisaGuard requires a newly confirmed applicable official record before changing a tracked deadline.",
-    "limitations": "Only official indexed PDF excerpts were available; direct USCIS requests returned HTTP 403. Recheck the current form edition. Pending applications are outside this prototype's deadline assessment scope.",
+    "limitations": "Only official indexed PDF excerpts were available; direct USCIS requests returned HTTP 403. Recheck the current form edition. Pending applications are outside this prototype's deadline assessment scope. Read the actual decision notice and seek qualified guidance promptly if denied; do not infer additional time from a filing or assume that a pending case is an approval.",
     "review_status": "partial"
   },
   {
@@ -293,5 +323,211 @@
     "summary": "If unexpected events may prevent timely departure, promptly consult USCIS or qualified immigration assistance about an extension. Under 8 CFR 214.1(c)(4), USCIS may excuse a late filing in its discretion when extraordinary circumstances beyond the applicant’s control caused a commensurate delay, status was not otherwise violated, the person remains a bona fide nonimmigrant and is not in removal proceedings. A cancellation or medical emergency does not automatically qualify, grant extra days or change this tracker’s recorded deadline.",
     "action": "Keep dated cancellation or medical evidence and promptly review USCIS extension instructions.",
     "limitations": "No automatic grace period or guaranteed exception. A filing does not establish approval or bond compliance. Individual eligibility requires official review."
+  },
+  {
+    "id": "record-correction",
+    "title": "Correcting an admission record",
+    "agency": "U.S. Customs and Border Protection",
+    "url": "https://www.help.cbp.gov/s/article/Article1856?language=en_US",
+    "reviewed_on": "2026-11-29",
+    "publication_date": null,
+    "version": "official-index-reviewed-2026-11-29",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "correction",
+      "incorrect",
+      "error",
+      "errors",
+      "wrong",
+      "discrepancy",
+      "deferred",
+      "inspection",
+      "missing"
+    ],
+    "summary": "CBP deferred inspection sites can review admission-document errors, including classification or admission period discrepancies.",
+    "action": "Contact CBP through official channels to request review.",
+    "limitations": "VisaGuard cannot change official records; corrections depend on CBP review.",
+    "review_status": "partial"
+  },
+  {
+    "id": "visa-categories",
+    "title": "Directory of U.S. visa categories",
+    "agency": "U.S. Department of State",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/all-visa-categories.html",
+    "reviewed_on": "2026-11-29",
+    "publication_date": null,
+    "version": "official-index-reviewed-2026-11-29",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "categories",
+      "category",
+      "types",
+      "student",
+      "worker",
+      "exchange",
+      "immigrant",
+      "nonimmigrant",
+      "f1",
+      "j1",
+      "m1"
+    ],
+    "summary": "Visa categories depend on the purpose of travel. Student, exchange, worker, visitor and immigrant categories have different requirements.",
+    "action": "Use the State Department directory to identify the relevant official category.",
+    "limitations": "VisaGuard only tracks confirmed B-1/B-2 admissions with explicit dates; it does not determine eligibility for other categories.",
+    "review_status": "partial"
+  },
+  {
+    "id": "visa-denial",
+    "title": "Visa refusal and administrative processing",
+    "agency": "U.S. Department of State",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-denials.html",
+    "reviewed_on": "2026-11-29",
+    "publication_date": null,
+    "version": "official-index-reviewed-2026-11-29",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "refusal",
+      "refused",
+      "denial",
+      "denied",
+      "administrative",
+      "processing",
+      "consular",
+      "interview"
+    ],
+    "summary": "A consular officer decides visa eligibility; refused visa applications may require additional documentation or administrative processing depending on the stated reason.",
+    "action": "Read the refusal notice and follow the issuing embassy or consulate instructions.",
+    "limitations": "A consular visa refusal is distinct from a USCIS extension denial; no approval or processing time is assured.",
+    "review_status": "partial"
+  },
+  {
+    "id": "visa-faq",
+    "title": "Visa renewal and travel questions",
+    "agency": "U.S. Department of State",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/frequently-asked-questions.html",
+    "reviewed_on": "2026-11-29",
+    "publication_date": null,
+    "version": "official-index-reviewed-2026-11-29",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "renew",
+      "renewal",
+      "expired",
+      "reentry",
+      "entries",
+      "multiple",
+      "passport",
+      "travel"
+    ],
+    "summary": "A visa allows a request for entry, not guaranteed admission. Visa validity and authorized stay are separate. Visa renewal and replacement are consular matters, distinct from extending a stay.",
+    "action": "Review official visa FAQs and embassy instructions for your travel purpose.",
+    "limitations": "Individual entry, renewal and admission decisions require official review.",
+    "review_status": "partial"
+  },
+  {
+    "id": "lost-documents",
+    "title": "Lost or stolen travel documents",
+    "agency": "U.S. Department of State",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/lost-stolen-visas.html",
+    "reviewed_on": "2026-11-29",
+    "publication_date": null,
+    "version": "official-index-reviewed-2026-11-29",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "lost",
+      "stolen",
+      "replacement",
+      "replace",
+      "theft",
+      "documents"
+    ],
+    "summary": "Lost travel documents should be handled through the appropriate passport, visa and admission-record authorities. Replacement visa applications may require an explanation of the loss.",
+    "action": "Follow the official lost-document guidance and contact the appropriate authorities.",
+    "limitations": "Do not upload identity documents or government identifiers to VisaGuard.",
+    "review_status": "partial"
+  },
+  {
+    "id": "visa-waiver",
+    "title": "Visa Waiver Program scope",
+    "agency": "U.S. Department of State",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visa-waiver-program.html",
+    "reviewed_on": "2026-11-29",
+    "publication_date": null,
+    "version": "official-index-reviewed-2026-11-29",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "waiver",
+      "vwp",
+      "esta"
+    ],
+    "summary": "The Visa Waiver Program permits eligible travelers to visit for qualifying tourism or business for up to 90 days without a visa, subject to applicable requirements.",
+    "action": "Review the official Visa Waiver Program requirements.",
+    "limitations": "VisaGuard does not track Visa Waiver Program admissions or determine ESTA eligibility.",
+    "review_status": "partial"
+  },
+  {
+    "id": "revalidation",
+    "title": "Limited automatic visa revalidation",
+    "agency": "U.S. Department of State",
+    "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/visa-expiration-date/auto-revalidate.html",
+    "reviewed_on": "2026-11-29",
+    "publication_date": null,
+    "version": "official-index-reviewed-2026-11-29",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "revalidation",
+      "revalidate",
+      "reentry",
+      "reenter"
+    ],
+    "summary": "Limited automatic revalidation provisions may apply to certain nonimmigrants returning with expired visas after qualifying travel. Requirements and exclusions apply.",
+    "action": "Read the official revalidation criteria before planning travel.",
+    "limitations": "Do not assume eligibility or that departure will preserve an existing admission period.",
+    "review_status": "partial"
+  },
+  {
+    "id": "i94-missing",
+    "title": "Missing online I-94 records",
+    "agency": "U.S. Customs and Border Protection",
+    "url": "https://www.help.cbp.gov/s/article/Article-1332?language=en_US",
+    "reviewed_on": "2026-11-29",
+    "publication_date": null,
+    "version": "official-index-reviewed-2026-11-29",
+    "classes": [
+      "B-1",
+      "B-2"
+    ],
+    "topics": [
+      "missing",
+      "not found",
+      "retrieve",
+      "unavailable",
+      "i94"
+    ],
+    "summary": "If an electronic I-94 is not found, check that the search details match the document used at entry. Use the official I-94 retrieval service or CBP Link. Seek CBP assistance if the record remains missing.",
+    "action": "Use the official retrieval service and help page; do not guess a date.",
+    "limitations": "Submit identification details only to the official government service. VisaGuard cannot retrieve or verify the record.",
+    "review_status": "partial"
   }
 ]
