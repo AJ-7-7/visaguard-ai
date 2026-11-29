@@ -269,32 +269,16 @@ def retrieve(question: str, today: date, classification: str = "B-2") -> Answer:
         reverse=True,
     )
     selected = tuple(source for score, source in ranked[:2] if score > 0)
-        intent = travel_intent(question)
-
+    intent = travel_intent(question)
     focused = {
         "medical": ("emergency-extension", "extensions-changes"),
         "flights": ("emergency-extension", "departure-recording"),
         "bond": ("visa-bonds",),
         "documents": ("departure-recording",),
     }
-
-    relevant_ids = list(focused.get(intent, ()))
-
-    if tokens & {"extension", "extend", "i539", "pending"}:
-        relevant_ids.append("extensions-changes")
-
-    if tokens & {"bond", "bonds", "refund"}:
-        relevant_ids.append("visa-bonds")
-
-    if tokens & {"overstay", "consequences"}:
-        relevant_ids.append("staying-longer")
-
-    if relevant_ids:
+    if intent:
         inventory = {s["id"]: s for s in sources}
-        selected = tuple(
-            inventory[key]
-            for key in dict.fromkeys(relevant_ids)
-        )
+        selected = tuple(inventory[key] for key in focused[intent])
     if not selected:
         return Answer(
             "The curated sources do not answer that question reliably. "
