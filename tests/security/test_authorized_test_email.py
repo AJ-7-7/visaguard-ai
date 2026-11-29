@@ -2,7 +2,6 @@
 
 import json
 from dataclasses import asdict
-from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -37,27 +36,11 @@ def test_authorized_email_is_normalized_and_only_its_hash_is_retained(source):
         None,
     ],
 )
-def test_invalid_or_empty_new_setting_never_falls_back_to_legacy_recipient(value):
+def test_invalid_or_empty_setting_disables_recipient(value):
     config = settings(
         environ={"VISAGUARD_PUBLIC_MODE": "true"},
         secrets={
             "AUTHORIZED_TEST_EMAIL": value,
-            "DEMO_EMAIL_DESTINATION_SHA256": destination_hash("email", ADDRESS),
-        },
-    )
-    assert not config.demo_destination_hash
-
-
-def test_legacy_recipient_requires_absent_or_matching_new_setting():
-    legacy = {"DEMO_EMAIL_DESTINATION_SHA256": destination_hash("email", ADDRESS)}
-    for recipient in ({}, {"AUTHORIZED_TEST_EMAIL": ADDRESS}):
-        config = settings(environ={"VISAGUARD_PUBLIC_MODE": "true"}, secrets=legacy | recipient)
-        assert config.demo_destination_hash == legacy["DEMO_EMAIL_DESTINATION_SHA256"]
-    config = settings(
-        environ={"VISAGUARD_PUBLIC_MODE": "true"},
-        secrets=legacy
-        | {
-            "AUTHORIZED_TEST_EMAIL": "another@example.com",
         },
     )
     assert not config.demo_destination_hash
@@ -82,23 +65,16 @@ def test_server_environment_recipient_is_effective_and_dotenv_cannot_enable_publ
 
 
 def test_new_recipient_still_requires_every_existing_grant_gate():
-    now = datetime.now(UTC)
     complete = {
         "AUTHORIZED_TEST_EMAIL": ADDRESS,
         "DEMO_EMAIL_ENABLED": True,
         "DEMO_EMAIL_SPENDING_AUTHORIZED": True,
-        "DEMO_OPERATOR_TOKEN_SHA256": "a" * 64,
-        "DEMO_EMAIL_GRANT_ID": "b" * 32,
-        "DEMO_EMAIL_STARTS_AT": now.isoformat(),
-        "DEMO_EMAIL_EXPIRES_AT": (now + timedelta(minutes=15)).isoformat(),
         "RESEND_API_KEY": "offline-example",  # pragma: allowlist secret
         "RESEND_FROM": "sender@example.com",
     }
 
     def manager(values):
-        return DemoEmailManager(
-            settings(environ={"VISAGUARD_PUBLIC_MODE": "true"}, secrets=values), clock=lambda: now
-        )
+        return DemoEmailManager(settings(environ={"VISAGUARD_PUBLIC_MODE": "true"}, secrets=values))
 
     assert manager(complete).ready()
     for key in complete:

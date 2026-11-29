@@ -122,13 +122,8 @@ def main():
                         frame.get_by_role("button", name="Send verification code")
                     ).to_be_disabled()
                     message = frame.get_by_text(
-                        "Email verification is unavailable. The app owner must enable a current presentation email session.",
+                        "Email verification is unavailable. The app owner must configure email testing.",
                         exact=True,
-                    ).or_(
-                        frame.get_by_text(
-                            "Authorize presentation access in this session to verify an email.",
-                            exact=True,
-                        )
                     )
                     expect(message).to_be_visible()
                     expect(frame.get_by_test_id("stStatusWidget")).not_to_be_visible()

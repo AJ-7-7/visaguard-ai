@@ -797,33 +797,12 @@ def private_email_panel(session, now):
                 st.error("Check your authorized inbox and sender settings before trying again.")
 
 
-def presentation_access(session):
-    heading("Presentation access", "Authorize this session for the classroom email demonstration.")
-    manager = demo_email_manager(settings())
-    if not manager.ready():
-        st.info(
-            "Presentation email is unavailable. Ask the app owner to check the email settings and active presentation window."
-        )
-        return
-    if st.session_state.pop("operator_denied", False):
-        st.error("Presentation access was not authorized. Try again later.")
-    token = st.text_input(
-        "Presentation access code", type="password", key="operator_code", max_chars=256
-    )
-    if st.button("Authorize presentation"):
-        try:
-            session.data["demo_authority"] = manager.authorize(token)
-            st.session_state.pop("operator_code", None)
-            go("reminders")
-            st.rerun()
-        except PermissionError:
-            st.session_state.pop("operator_code", None)
-            st.session_state["operator_denied"] = True
-            st.rerun()
-
-
 def cloud_email_panel(session, now, admission, prefs):
+    manager = demo_email_manager(settings())
     authority = session.data.get("demo_authority")
+    if not authority and manager.ready():
+        authority = manager.authority()
+        session.data["demo_authority"] = authority
     diagnostic = session.data.get("email_diagnostic")
     if diagnostic and (
         diagnostic.clock() >= diagnostic.expires
@@ -853,7 +832,7 @@ def cloud_email_panel(session, now, admission, prefs):
                     st.error("Enter a valid email address without spaces inside it.")
             permitted = bool(authority and destination and authority.permitted(destination))
             st.caption(
-                "Live email testing is restricted to the authorized classroom presentation. Other addresses can preview reminders."
+                "Live email testing is restricted to the server-authorized inbox. Other addresses can preview reminders."
             )
             consent = st.checkbox(
                 "I agree to receive a verification email and one requested test reminder.",
@@ -862,22 +841,17 @@ def cloud_email_panel(session, now, admission, prefs):
             st.caption("Email not verified")
             available = permitted and "verify" not in authority.manager.used
             if not authority:
-                if demo_email_manager(settings()).ready():
-                    st.info("Authorize presentation access in this session to verify an email.")
-                else:
-                    st.info(
-                        "Email verification is unavailable. The app owner must enable a current presentation email session."
-                    )
-            elif not authority.active or not authority.manager.ready():
                 st.info(
-                    "Presentation email access has expired or is unavailable. Ask the presenter for new access."
+                    "Email verification is unavailable. The app owner must configure email testing."
                 )
+            elif not authority.active or not authority.manager.ready():
+                st.info("Email testing is unavailable. Ask the app owner to check server settings.")
             elif "verify" in authority.manager.used:
                 st.info(
-                    "This presentation's verification email was already attempted. Use the original session or ask the presenter for new access."
+                    "The verification email limit was already used. Continue in the original session."
                 )
             elif not destination:
-                st.info("Enter the authorized presentation email address to request a code.")
+                st.info("Enter the authorized test email address to request a code.")
             elif not permitted:
                 st.info(
                     "Email verification is unavailable for this address. Use the authorized inbox."
@@ -903,9 +877,7 @@ def cloud_email_panel(session, now, admission, prefs):
                             )
                     st.rerun()
                 except (ValueError, PermissionError):
-                    st.error(
-                        "Email testing is unavailable or this presentation's limit was reached."
-                    )
+                    st.error("Email testing is unavailable or its sending limit was reached.")
         else:
             st.info(session.data.get("email_feedback", "Check your inbox for the code."))
             if not diagnostic.verified:
@@ -938,7 +910,7 @@ def cloud_email_panel(session, now, admission, prefs):
                             )
                         st.rerun()
                     except PermissionError:
-                        st.error("This presentation's email limit was reached or access expired.")
+                        st.error("The test email limit was reached or verification expired.")
                 if diagnostic.reminder_attempted and st.button("Check delivery status"):
                     st.info(delivery_message(diagnostic.delivery_status(), "email"))
             if st.button("Clear email"):
@@ -1234,7 +1206,7 @@ def main():
         # Links choose a page only. They never verify, authorize, delete or restore a record.
         route = st.query_params.get("view")
         if route == "presentation":
-            st.session_state["secondary"] = "presentation"
+            st.session_state["next_navigation"] = "reminders"
         elif route in {"manage", "unsubscribe"}:
             st.session_state["secondary"] = "return"
         elif route in {"reminders", "verify"}:
@@ -1285,9 +1257,7 @@ def main():
     now = datetime.now(UTC)
     secondary = st.session_state.get("secondary")
     try:
-        if secondary == "presentation":
-            presentation_access(session)
-        elif secondary == "privacy":
+        if secondary == "privacy":
             privacy(session)
         elif secondary == "return":
             return_tracking(session, now)

@@ -1,8 +1,7 @@
-import hashlib
 import json
 import re
 from dataclasses import replace
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 
 import httpx
 import pytest
@@ -12,7 +11,6 @@ from visaguard.demo_email import DemoEmailManager, DemoEmailSession
 from visaguard.providers import ResendProvider, destination_hash
 from visaguard.session import PrivateSession
 
-TOKEN = "fictional-operator-code-for-offline-tests-only"
 ADDRESS = "visitor@example.com"
 NOW = datetime(2026, 11, 28, 12, tzinfo=UTC)
 
@@ -22,11 +20,7 @@ def config():
         public_mode=True,
         demo_email_enabled=True,
         demo_email_spending=True,
-        demo_operator_hash=hashlib.sha256(TOKEN.encode()).hexdigest(),
-        demo_grant_id="a" * 32,
         demo_destination_hash=destination_hash("email", ADDRESS),
-        demo_starts_at=NOW.isoformat(),
-        demo_expires_at=(NOW + timedelta(minutes=15)).isoformat(),
         resend_key="fake",
         resend_from="sender@example.com",
     )
@@ -40,16 +34,14 @@ def setup(transport=None):
         return httpx.Response(200, json={"id": "mock-message"})
 
     client = httpx.Client(transport=httpx.MockTransport(transport or handler))
-    manager = DemoEmailManager(config(), clock=lambda: NOW)
-    authority = manager.authorize(TOKEN)
+    manager = DemoEmailManager(config())
+    authority = manager.authority()
     session = DemoEmailSession(authority, ADDRESS, consent=True, client=client)
     return manager, authority, session, calls, client
 
 
-def test_cloud_demo_requires_operator_consent_scope_and_verification():
+def test_cloud_demo_requires_consent_scope_and_verification():
     manager, authority, session, calls, client = setup()
-    with pytest.raises(PermissionError):
-        manager.authorize("wrong")
     with pytest.raises(PermissionError):
         DemoEmailSession(authority, "someone@example.com")
     with pytest.raises(PermissionError):
@@ -84,24 +76,20 @@ def test_default_public_provider_still_cannot_send_with_all_flags():
     [
         {"demo_email_enabled": False},
         {"demo_email_spending": False},
-        {"demo_operator_hash": ""},
         {"demo_destination_hash": ""},
-        {"demo_grant_id": ""},
-        {"demo_expires_at": (NOW + timedelta(days=2)).isoformat()},
-        {"demo_expires_at": NOW.isoformat()},
         {"public_mode": False},
-        {"demo_starts_at": "invalid"},
+        {"resend_key": ""},
         {"resend_from": ""},
     ],
 )
 def test_cloud_demo_fails_closed(changes):
-    manager = DemoEmailManager(replace(config(), **changes), clock=lambda: NOW)
+    manager = DemoEmailManager(replace(config(), **changes))
     assert not manager.ready()
     with pytest.raises(PermissionError):
-        manager.authorize(TOKEN)
+        manager.authority()
 
 
-def test_expiry_deletion_and_global_verification_attempts():
+def test_deletion_and_global_verification_attempts():
     manager, authority, session, calls, client = setup()
     session.request_verification()
     for _ in range(5):
@@ -112,17 +100,6 @@ def test_expiry_deletion_and_global_verification_attempts():
     assert private.clear().complete
     assert not authority.active and not private.data and session.destination == ""
     assert manager.used == {"verify"}  # Deletion cannot reset the server's budget.
-    manager.clock = lambda: NOW + timedelta(minutes=16)
-    assert not manager.ready()
-
-
-def test_operator_rate_limit_is_process_wide():
-    manager = DemoEmailManager(config(), clock=lambda: NOW)
-    for _ in range(5):
-        with pytest.raises(PermissionError):
-            manager.authorize("wrong")
-    with pytest.raises(PermissionError):
-        manager.authorize(TOKEN)
 
 
 def test_concurrent_sessions_cannot_multiply_email_budget():
@@ -197,7 +174,7 @@ def test_cloud_credentials_and_enablement_are_server_secrets_only():
     assert c.demo_email_enabled and c.resend_key == "fake"
 
 
-def test_cloud_operator_ui_verifies_then_sends_discreet_mock_and_deletes(monkeypatch, admission):
+def test_cloud_ui_verifies_then_sends_discreet_mock_and_deletes(monkeypatch, admission):
     from pathlib import Path
 
     from streamlit.testing.v1 import AppTest
@@ -212,10 +189,8 @@ def test_cloud_operator_ui_verifies_then_sends_discreet_mock_and_deletes(monkeyp
     )
     ui.services.clear()
     app = AppTest.from_file(Path(__file__).resolve().parents[2] / "app.py")
-    app.query_params["view"] = "presentation"
     app.run()
-    app.text_input(key="operator_code").set_value(TOKEN).run()
-    next(b for b in app.button if b.label == "Authorize presentation").click().run()
+    app.radio(key="navigation").set_value("reminders").run()
     assert not app.exception and not any(x.key == "operator_code" for x in app.text_input)
     app.session_state["private"].data["admission"] = admission
     app.run()
