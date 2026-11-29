@@ -2,7 +2,7 @@
   "product": "VisaGuard AI",
   "version": "0.5.1",
   "updated_on": "2026-11-28",
-  "status": "header_email_corrections_published_direct_https_verified",
+  "status": "assistant_relevance_published_cloud_ai_approval_blocker_verified",
   "publicly_deployed": true,
   "publication_audit": {
     "academic_deployment_approved": true,
@@ -21,7 +21,7 @@
     "repository_url": "https://github.com/AJ-7-7/visaguard-ai",
     "anonymous_access_verified": true,
     "postdeployment_update_pushed": true,
-    "postdeployment_commit": "b6d2f12",
+    "postdeployment_commit": "2ea93b8",
     "postdeployment_history_audit": "no_secret_or_genuine_collected_contact_identified"
   },
   "deployment": {
@@ -35,20 +35,20 @@
     "new_email_sends_this_refinement": 0,
     "public_url": "https://visaguard-ai.streamlit.app/",
     "cloud_email_demo": "mocked_acceptance_passed_owner_secret_configuration_and_live_receipt_pending",
-    "implementation_commit": "b6d2f12",
+    "implementation_commit": "2ea93b8",
     "cloud_reboot": "automatic_refresh_observed_for_header_email_correction"
   },
   "real_data_enabled": true,
-  "external_ai_enabled": true,
+  "external_ai_enabled": false,
   "real_notifications_enabled": false,
-  "live_generation_tested": true,
+  "live_generation_tested": false,
   "live_message_delivery_tested": true,
   "tests": {
-    "passed": 345,
+    "passed": 414,
     "failed": 0,
-    "business_logic_statement_coverage_percent": 94.37,
-    "covered_statements": 1860,
-    "total_statements": 1971
+    "business_logic_statement_coverage_percent": 94.69,
+    "covered_statements": 1908,
+    "total_statements": 2015
   },
   "checks": {
     "ruff_lint": "passed",
@@ -68,12 +68,16 @@
     "gemini": {
       "configured": true,
       "state": "connection verified",
-      "generation": "verified_through_normal_app_browser",
+      "generation": "cloud_disabled_public_audience_approval_required",
       "free_tier_confirmed": true,
       "terms_confirmed": true,
       "authentication": "successful",
       "selected_model": "available",
-      "billing_tier": "requires account review"
+      "billing_tier": "requires account review",
+      "verification_scope": "local_read_only_probe_and_mocked_cloud_generation",
+      "public_audience_approved": false,
+      "cloud_authentication": "not_checked",
+      "historical_private_live_generation": "verified_in_prior_phase_only"
     },
     "resend": {
       "configured": true,
@@ -131,10 +135,10 @@
     "notification_fallback": "source_approved_English"
   },
   "phase1_checkpoint": "73f3326",
-  "implementation_checkpoint": "6dbc18e",
+  "implementation_checkpoint": "5858c01",
   "git_history_command": "git log --oneline -4",
   "launch_command": ".\\.venv\\Scripts\\python.exe -m streamlit run app.py --server.address=127.0.0.1",
-  "next_action": "Optional owner configures current authorized presentation email grant; verify receipt and actual published iframe.",
+  "next_action": "Owner privately reviews cloud public-audience approval and billing eligibility before any authorized live generation test.",
   "external_actions": [
     "resend_sender_and_domain_review",
     "TLS_data_database_and_independent_key_lifecycle",
@@ -177,5 +181,26 @@
     "normal_app_browser": "passed_with_existing_AI_fallback",
     "user_env_unchanged": true,
     "preexisting_AI_edits_published": false
+  },
+  "assistant_correction": {
+    "github_commit": "2ea93b8",
+    "pushed": true,
+    "refusal_categories": 6,
+    "local_emergency_flows": 2,
+    "cloud_configuration_notice": "Public source summaries are active: public AI approval required.",
+    "effective_cloud_blocker": "GEMINI_PUBLIC_AUDIENCE_APPROVED_not_enabled",
+    "cloud_secret_values_accessed": false,
+    "cloud_secrets_changed": false,
+    "local_read_only_authentication": "successful",
+    "local_selected_model": "available",
+    "cloud_generation_routing": "actual_cloud_entry_with_mocked_Gemini_passed",
+    "live_generation": "not_run_automatic_approval_rejected_potential_provider_cost",
+    "normal_app_browser": "passed_real_clock_generation_and_email_disabled_for_test_process",
+    "user_env_unchanged": true,
+    "existing_input_bounds_included": true,
+    "deployed_refusal_checks": "all_six_passed_with_public_AI_disabled",
+    "deployed_mobile_overflow": false,
+    "github_quality": "passed_for_2ea93b8",
+    "github_quality_url": "https://github.com/AJ-7-7/visaguard-ai/actions/runs/46210456262"
   }
 }

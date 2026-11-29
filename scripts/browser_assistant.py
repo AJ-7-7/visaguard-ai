@@ -86,9 +86,8 @@ def main():
                 expect(answer.get_by_text("Sources", exact=True)).to_be_visible()
             checks.append(expected)
         page.set_viewport_size({"width": 390, "height": 844})
-        close = surface.get_by_role("button", name="Collapse sidebar")
-        if close.is_visible():
-            close.click()
+        # Streamlit collapses the sidebar while crossing the mobile breakpoint;
+        # do not race a button that is disappearing during that transition.
         expect(surface.get_by_placeholder("Ask about public visitor guidance")).to_be_visible()
         assert surface.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
         expect(surface.get_by_test_id("stException")).to_have_count(0)
