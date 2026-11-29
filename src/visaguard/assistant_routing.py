@@ -99,14 +99,33 @@ def asks_recorded_deadline(question: str) -> bool:
 
     normalized = " ".join(words)
 
-    return bool(
-        re.search(
-            r"\bmy (?:recorded )?deadline\b|"
-            r"\bwhen(?: \w+){0,3} I (?:leave|depart|return)\b|"
-            r"\bhow many days (?:do I have|are left)\b",
-            normalized,
-            re.I,
-        )
+    raw = " ".join(
+        re.findall(r"[a-z0-9]+", question.lower())
+    )
+
+    if re.search(
+        r"\b(?:extension|extend|renew|apply|application|"
+        r"denied|overstay|change|modify)\b",
+        raw,
+    ):
+        return False
+
+    patterns = (
+        r"\bmy (?:recorded |departure |admission )?deadline\b",
+        r"\bwhen(?: \w+){0,4} i (?:leave|depart|return|exit)\b",
+        r"\bhow many days (?:do i have|are left|remain)\b",
+        r"\bwhat (?:date|day)\b.*\b(?:leave|depart|exit|return|be out)\b",
+        r"\bwhen\b.*\bi\b.*\bbe out\b",
+        r"\bwhen\b.*\bmy\b.*\b(?:stay|admission|i 94|i94)\b.*\b(?:end|expire|finish)\b",
+        r"\bmy\b.*\b(?:last|final)\b.*\b(?:day|date)\b",
+        r"\bmy\b.*\b(?:departure|admit until|admission end)\b.*\bdate\b",
+        r"\bhow (?:much|long)\b.*\b(?:left|remaining)\b",
+    )
+
+    return any(
+        re.search(pattern, raw, re.I)
+        or re.search(pattern, normalized, re.I)
+        for pattern in patterns
     )
 
 
