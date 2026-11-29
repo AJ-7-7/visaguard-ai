@@ -11,6 +11,7 @@ from visaguard.assistant_routing import conversation_answer, recorded_deadline_a
 from visaguard.calendar import calendar_export
 from visaguard.config import settings
 from visaguard.deadlines import calculate
+from visaguard.demo_email import DemoEmailManager, DemoEmailSession
 from visaguard.developer_test import DiagnosticSession
 from visaguard.i18n import languages, locale, translate
 from visaguard.knowledge import load_sources, review_label
@@ -32,6 +33,10 @@ def tr(key):
 
 
 def go(page):
+    session = st.session_state.get("private")
+    if page != "reminders" and (session is None or not session.data.get("email_diagnostic")):
+        for key in ("contact_email", "consent_email", "otp_email"):
+            st.session_state.pop(key, None)
     st.session_state["next_navigation"] = page
     st.session_state.pop("secondary", None)
 
@@ -47,6 +52,11 @@ def services():
 
 
 services.clear = configured_services.clear
+
+
+@st.cache_resource(show_spinner=False)
+def demo_email_manager(config):
+    return DemoEmailManager(config)
 
 
 def binding(session):
@@ -160,17 +170,14 @@ def overview(session, now):
         f'<div class="countdown {tone}"><div><span class="pill">{escaped(result.status)}</span>'
         f'<div class="count-number">{abs(result.remaining_days)}<span>{escaped(label)}</span></div>'
         f'</div><div class="count-date"><span>{escaped(tr("recorded_date"))}</span>'
-        f"<strong>{result.deadline:%B %d, %Y}</strong><small>Confirmed by you · "
+        f"<strong>{result.deadline:%B %d, %Y}</strong><small>Confirmed by you Â· "
         "verify against your official record</small></div></div>",
         unsafe_allow_html=True,
     )
     today = now.astimezone(ZoneInfo(admission.timezone)).date()
     st.progress(1 - result.elapsed_fraction, text="Remaining share of your recorded stay")
     st.caption(
-        f"Total authorized stay (from your record): {(admission.admit_until - admission.arrival).days} days · Elapsed days since arrival: {max(0, (today - admission.arrival).days)}"
-    )
-    st.caption(
-        "Total = arrival to recorded deadline. Elapsed = arrival to today. Remaining = today to recorded deadline, using your selected time zone."
+        f"Total authorized stay (from your record): {(admission.admit_until - admission.arrival).days} days Â· Elapsed days since arrival: {max(0, (today - admission.arrival).days)}"
     )
     payload = tracking(session, now)
     jobs = (
@@ -205,7 +212,7 @@ def overview(session, now):
                 next_due.astimezone(ZoneInfo(admission.timezone)).strftime("%b %d, %H:%M")
                 if next_due
                 else tr("not_scheduled"),
-                "Calendar preview · email not scheduled"
+                "Calendar preview Â· email not scheduled"
                 if preview
                 else "Paused"
                 if payload and payload["state"] == "paused"
@@ -321,7 +328,9 @@ def my_stay(session, now):
                 service, owner = session.reminder_binding
                 service.update(*owner, updated, SchedulePreferences(**payload["preferences"]), now)
             session.data.update(admission=updated, buffer=buffer, bond=bond)
-            go("overview")
+            if admission is None and not settings().classroom_demo:
+                session.data["setup_pending"] = True
+            go("reminders" if session.data.get("setup_pending") else "overview")
             st.session_state["notice"] = "Your confirmed stay has been saved."
             st.rerun()
         except ValueError:
@@ -355,8 +364,8 @@ def requirements(session, now):
     for source in sources:
         with st.expander(source["title"]):
             st.write(source["summary"])
-            st.link_button(source["agency"] + " · Official source", source["url"])
-            st.caption(f"{review_label(source, now.date())} · reviewed {source['reviewed_on']}")
+            st.link_button(source["agency"] + " Â· Official source", source["url"])
+            st.caption(f"{review_label(source, now.date())} Â· reviewed {source['reviewed_on']}")
             st.caption(source["limitations"])
 
 
@@ -408,7 +417,7 @@ def assistant(session, now):
         with st.chat_message("user"):
             st.write(turn["question"])
         answer = turn["answer"]
-        if answer.mode == "Your recorded stay · calculated locally":
+        if answer.mode == "Your recorded stay Â· calculated locally":
             answer = recorded_deadline_answer(session.data.get("admission"), now)
         with st.chat_message("assistant"):
             st.write(answer.text)
@@ -416,7 +425,7 @@ def assistant(session, now):
             if answer.sources:
                 with st.expander(tr("sources")):
                     for source in answer.sources:
-                        st.link_button(source["agency"] + " · " + source["title"], source["url"])
+                        st.link_button(source["agency"] + " Â· " + source["title"], source["url"])
                         st.caption(f"Reviewed {source['reviewed_on']}")
 
 
@@ -431,6 +440,7 @@ def reminder_preferences(admission, saved=None):
             "daily": "Daily",
             "important": "Important dates only",
         }[value],
+        key="reminder_frequency",
     )
     with st.expander(tr("advanced")):
         zones = sorted(available_timezones())
@@ -544,9 +554,9 @@ def channel_panel(session, service, payload, name, now):
         existing = payload["channels"].get(name)
         if existing and existing["verified"]:
             st.success(
-                "Email verified · reminders ready"
+                "Email verified Â· reminders ready"
                 if service.live
-                else "Email verified · demonstration only"
+                else "Email verified Â· demonstration only"
             )
             attempted = [job for job in existing["jobs"] if job["attempts"]]
             latest = attempted[-1] if attempted else None
@@ -778,35 +788,179 @@ def private_email_panel(session, now):
                 st.error("Check your authorized inbox and sender settings before trying again.")
 
 
+def presentation_access(session):
+    heading("Presentation access", "Authorize this session for the classroom email demonstration.")
+    manager = demo_email_manager(settings())
+    if not manager.ready():
+        st.info("Presentation access is unavailable.")
+        return
+    if st.session_state.pop("operator_denied", False):
+        st.error("Presentation access was not authorized. Try again later.")
+    token = st.text_input(
+        "Presentation access code", type="password", key="operator_code", max_chars=256
+    )
+    if st.button("Authorize presentation"):
+        try:
+            session.data["demo_authority"] = manager.authorize(token)
+            st.session_state.pop("operator_code", None)
+            go("reminders")
+            st.rerun()
+        except PermissionError:
+            st.session_state.pop("operator_code", None)
+            st.session_state["operator_denied"] = True
+            st.rerun()
+
+
+def cloud_email_panel(session, now, admission, prefs):
+    authority = session.data.get("demo_authority")
+    diagnostic = session.data.get("email_diagnostic")
+    if diagnostic and (
+        diagnostic.clock() >= diagnostic.expires
+        or not diagnostic.authority.permitted(diagnostic.destination)
+    ):
+        diagnostic.close()
+        session.data.pop("email_diagnostic", None)
+        diagnostic = None
+        for key in ("contact_email", "otp_email", "consent_email", "test_email_consent"):
+            st.session_state.pop(key, None)
+        st.info("Email verification expired.")
+    with st.container(border=True):
+        st.subheader("Email")
+        opted_in = st.checkbox(
+            "Email notifications", value=session.data.get("email_opt_in", False), key="email_option"
+        )
+        session.data["email_opt_in"] = opted_in
+        if not diagnostic:
+            entered = st.text_input(
+                "Email address", key="contact_email", on_change=normalize_email_widget
+            )
+            destination = ""
+            if entered:
+                try:
+                    destination = normalize_email(entered)
+                except ValueError:
+                    st.error("Enter a valid email address without spaces inside it.")
+            permitted = bool(authority and destination and authority.permitted(destination))
+            st.caption(
+                "Live email testing is restricted to the authorized classroom presentation. Other addresses can preview reminders."
+            )
+            consent = st.checkbox(
+                "I agree to receive a verification email and one requested test reminder.",
+                key="consent_email",
+            )
+            st.caption("Email not verified")
+            if authority and destination and not permitted:
+                st.info("Email delivery is unavailable for this address.")
+            available = permitted and "verify" not in authority.manager.used
+            if st.button(
+                "Send verification code", disabled=not (available and opted_in and consent)
+            ):
+                try:
+                    with session.lock:
+                        diagnostic = DemoEmailSession(
+                            authority, destination, consent=consent and opted_in
+                        )
+                        session.data["email_diagnostic"] = diagnostic
+                        result = diagnostic.request_verification()
+                        session.data["email_feedback"] = delivery_message(
+                            result["state"], "email", verification=True
+                        )
+                        if result["category"] == "sender_or_recipient_restricted":
+                            session.data["email_feedback"] = (
+                                "Email delivery is unavailable for this address. This sender may be limited to its registered inbox."
+                            )
+                    st.rerun()
+                except (ValueError, PermissionError):
+                    st.error(
+                        "Email testing is unavailable or this presentation's limit was reached."
+                    )
+        else:
+            st.info(session.data.get("email_feedback", "Check your inbox for the code."))
+            if not diagnostic.verified:
+                code = st.text_input(
+                    "Verification code", type="password", max_chars=6, key="otp_email"
+                )
+                if st.button("Verify"):
+                    if diagnostic.verify(code):
+                        st.session_state.pop("otp_email", None)
+                        st.rerun()
+                    st.error("The code is incorrect, expired or its attempt limit was reached.")
+            else:
+                st.success("Email verified")
+                consent = st.checkbox(
+                    "Send one test email to my verified address.", key="test_email_consent"
+                )
+                if st.button(
+                    "Send test email",
+                    disabled=not (opted_in and consent and admission)
+                    or diagnostic.reminder_attempted,
+                ):
+                    try:
+                        with session.lock:
+                            result = diagnostic.send_reminder(
+                                reminder_text(admission.admit_until, now, prefs),
+                                consent=consent and opted_in,
+                            )
+                            session.data["email_feedback"] = delivery_message(
+                                result["state"], "email"
+                            )
+                        st.rerun()
+                    except PermissionError:
+                        st.error("This presentation's email limit was reached or access expired.")
+                if diagnostic.reminder_attempted and st.button("Check delivery status"):
+                    st.info(delivery_message(diagnostic.delivery_status(), "email"))
+            if st.button("Clear email"):
+                diagnostic.close()
+                session.data.pop("email_diagnostic", None)
+                for key in ("contact_email", "otp_email", "consent_email", "test_email_consent"):
+                    st.session_state.pop(key, None)
+                st.rerun()
+
+
 def reminders(session, now):
     config = settings()
     if not config.public_mode and (config.classroom_demo or config.scheduled_ready):
         scheduled_reminders(session, now)
         return
-    heading(tr("reminders"), "A timely nudge, on your terms.")
-    st.checkbox("SMS Notifications — Temporarily unavailable", value=False, disabled=True)
-    with session.lock:
-        private_email_panel(session, now)
+    heading(
+        tr("reminders"),
+        "Set up your reminders"
+        if session.data.get("setup_pending")
+        else "A timely nudge, on your terms.",
+    )
     admission = session.data.get("admission")
     if not admission or admission.tracking_problem():
+        if config.public_mode:
+            cloud_email_panel(session, now, None, SchedulePreferences())
+        else:
+            private_email_panel(session, now)
         st.info("Confirm your recorded date in My stay to plan reminders.")
         st.button(tr("review_stay"), on_click=go, args=("my_stay",))
         return
-    st.info(
-        "Scheduled email delivery is not active. Save calendar reminders to receive alerts on your device."
-    )
+    if session.data.get("setup_pending"):
+        st.caption("Step 3 of 4 · Reminders are optional")
+        if st.button("Skip for now"):
+            session.data.pop("setup_pending", None)
+            go("overview")
+            st.rerun()
     prefs = session.data.get(
         "reminder_preferences", SchedulePreferences(timezone=admission.timezone)
     )
+    prefs = reminder_preferences(admission, prefs)
+    session.data["reminder_preferences"] = prefs
+    with session.lock:
+        if config.public_mode:
+            cloud_email_panel(session, now, admission, prefs)
+        else:
+            private_email_panel(session, now)
+    st.checkbox("SMS Notifications — Temporarily unavailable", value=False, disabled=True)
+    st.caption(
+        "Scheduled email delivery is not active. This plan is a preview; test emails are separate."
+    )
     paused = session.data.get("reminders_paused", False)
-    st.caption("Reminder plan paused" if paused else "Upcoming reminders · calendar preview")
-    with st.expander("Change preferences", expanded="reminder_preferences" not in session.data):
-        selected = reminder_preferences(admission, prefs)
-        if st.button("Save preferences"):
-            session.data["reminder_preferences"] = selected
-            st.rerun()
     jobs = [] if paused else plan(admission, now, prefs)
-    show_schedule(jobs, prefs)
+    st.subheader("Upcoming reminders")
+    show_schedule(jobs, prefs, admission.admit_until)
     a, b = st.columns(2)
     if a.button("Resume" if paused else "Pause"):
         session.data["reminders_paused"] = not paused
@@ -816,19 +970,26 @@ def reminders(session, now):
             diagnostic = session.data.pop("email_diagnostic", None)
             if diagnostic:
                 diagnostic.close()
-            session.data.pop("reminder_preferences", None)
             session.data["reminders_paused"] = True
         for key in ("contact_email", "otp_email", "consent_email", "test_email_consent"):
             st.session_state.pop(key, None)
         st.rerun()
-    with st.expander("Calendar reminders", expanded=True):
-        st.download_button(
-            "Export calendar reminders",
-            calendar_export(admission, now, session.data.get("buffer", 3)),
-            "visaguard-reminders.ics",
-            "text/calendar",
-            disabled=paused,
-        )
+    st.subheader("Add to your calendar")
+    st.download_button(
+        "Download calendar file (.ics)",
+        calendar_export(admission, now, session.data.get("buffer", 3), prefs),
+        "visaguard-reminders.ics",
+        "text/calendar",
+        disabled=paused,
+        on_click="ignore",
+    )
+    st.caption(
+        "Works with Google Calendar, Apple Calendar, Microsoft Outlook and compatible calendar apps. Imported reminders are controlled by your calendar app."
+    )
+    if session.data.get("setup_pending") and st.button("Finish setup", type="primary"):
+        session.data.pop("setup_pending", None)
+        go("overview")
+        st.rerun()
 
 
 def scheduled_reminders(session, now):
@@ -837,7 +998,7 @@ def scheduled_reminders(session, now):
     admission = session.data.get("admission")
     service, _ = services()
     if not service.live:
-        st.caption("Email preview · no real messages are sent in this demo.")
+        st.caption("Email preview Â· no real messages are sent in this demo.")
     with st.expander("Calendar reminders"):
         st.caption("Save reminders to your calendar. No email address is needed.")
         if admission and not admission.tracking_problem():
@@ -865,7 +1026,7 @@ def scheduled_reminders(session, now):
             st.rerun()
     if payload:
         service, owner = session.reminder_binding
-        st.caption("Tracking " + payload["state"] + " · auto-delete " + payload["expires"][:10])
+        st.caption("Tracking " + payload["state"] + " Â· auto-delete " + payload["expires"][:10])
         a, b, c = st.columns(3)
         if a.button(tr("resume" if payload["state"] == "paused" else "pause"), width="stretch"):
             service.set_paused(*owner, payload["state"] != "paused", now)
@@ -899,27 +1060,38 @@ def scheduled_reminders(session, now):
     save_preferences(session, admission, now)
 
 
-def show_schedule(jobs, prefs):
+def show_schedule(jobs, prefs, deadline=None):
     if not jobs:
         st.info("No future reminder dates fall within this tracking period.")
         return
     zone = ZoneInfo(prefs.timezone)
-    st.dataframe(
-        [
+    rows = []
+    for job in jobs:
+        due = datetime.fromisoformat(job["due"]).astimezone(zone)
+        days = (deadline - due.date()).days if deadline else None
+        rows.append(
             {
-                "Delivery date": datetime.fromisoformat(job["due"])
-                .astimezone(zone)
-                .strftime("%a, %b %d, %Y"),
-                "Local time": datetime.fromisoformat(job["due"])
-                .astimezone(zone)
-                .strftime("%H:%M %Z"),
+                "Date": due.strftime("%b %d, %Y"),
+                "Time": due.strftime("%H:%M %Z"),
+                "Reminder": "Deadline day"
+                if days == 0
+                else f"{days} days remaining"
+                if days is not None and days > 0
+                else "Review travel plans",
+                "Priority": "🔴 Urgent"
+                if days is not None and days <= 3
+                else "🟠 Approaching"
+                if days is not None and days <= 14
+                else "Standard",
+                "Status": "Planned",
             }
-            for job in jobs
-        ],
-        hide_index=True,
-        width="stretch",
-        height=min(300, 38 * len(jobs) + 38),
+        )
+    st.dataframe(
+        rows[:10], hide_index=True, width="stretch", height=min(350, 38 * min(len(rows), 10) + 38)
     )
+    if len(rows) > 10:
+        with st.expander(f"View all {len(rows)} reminders"):
+            st.dataframe(rows, hide_index=True, width="stretch", height=350)
 
 
 def save_preferences(session, admission, now, existing=False):
@@ -1029,13 +1201,13 @@ def main():
     if "entry_route_applied" not in st.session_state:
         # Links choose a page only. They never verify, authorize, delete or restore a record.
         route = st.query_params.get("view")
-        if route in {"manage", "unsubscribe"}:
+        if route == "presentation":
+            st.session_state["secondary"] = "presentation"
+        elif route in {"manage", "unsubscribe"}:
             st.session_state["secondary"] = "return"
         elif route in {"reminders", "verify"}:
             st.session_state["next_navigation"] = "reminders"
         st.session_state["entry_route_applied"] = True
-    if config.public_mode and config.public_app_base_url:
-        st.link_button("Open VisaGuard in a new tab", config.public_app_base_url)
     for key in (
         "contact_sms",
         "sample_phone",
@@ -1081,7 +1253,9 @@ def main():
     now = datetime.now(UTC)
     secondary = st.session_state.get("secondary")
     try:
-        if secondary == "privacy":
+        if secondary == "presentation":
+            presentation_access(session)
+        elif secondary == "privacy":
             privacy(session)
         elif secondary == "return":
             return_tracking(session, now)

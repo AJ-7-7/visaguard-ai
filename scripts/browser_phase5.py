@@ -70,6 +70,10 @@ def main():
             settled()
             page.get_by_role("button", name="Save my stay", exact=True).click()
             settled()
+            skip = page.get_by_role("button", name="Skip for now", exact=True)
+            if skip.is_visible():
+                skip.click()
+                settled()
             expect(page.get_by_role("heading", name="Overview", exact=True)).to_be_visible()
             expect(page.locator(".count-number")).to_have_text(f"{days}Days remaining")
             expect(page.locator(".count-date")).to_contain_text(deadline.strftime("%B %d, %Y"))

@@ -4,7 +4,7 @@ import re
 from difflib import get_close_matches
 
 from visaguard.deadlines import calculate
-from visaguard.knowledge import Answer, load_sources
+from visaguard.knowledge import Answer, load_sources, travel_intent
 
 
 def with_local_classification(answer, admission):
@@ -74,6 +74,44 @@ def conversation_answer(question, admission, now, ai, history=(), language="en",
             (),
             "VisaGuard assistant",
         )
+    intent = travel_intent(question)
+    if intent:
+        canonical = {
+            "flights": "flight cancellation urgent departure extraordinary circumstances extension",
+            "medical": "medical emergency extraordinary circumstances late extension",
+            "bond": "visa bond departure airport conditions refund",
+            "documents": "what documents keep after departure",
+        }[intent]
+        answer = ai.answer(canonical, now.date(), language, more)
+        practical = {
+            "flights": (
+                "Travel planning: search [Google "
+                "Flights](https://www.google.com/travel/flights) and contact airlines directly "
+                "about the earliest suitable departure or rebooking. Confirm transit and "
+                "airport requirements with the airline. I have not searched live flights or "
+                "prices. Keep cancellation notices and boarding passes."
+            ),
+            "medical": (
+                "Get medical care if needed and keep dated medical evidence. Promptly ask USCIS "
+                "or a qualified immigration adviser about your options; hospitalization does "
+                "not itself change the recorded deadline."
+            ),
+            "bond": (
+                "Check your individual Form I-352 conditions and the current State Department "
+                "instructions before booking. Keep your boarding passes and departure evidence. "
+                "No bond refund is guaranteed; filing an extension alone does not establish "
+                "bond compliance."
+            ),
+            "documents": (
+                "Keep boarding passes, itinerary or ticket receipts and any relevant border "
+                "stamps. Retain copies of your admission and bond documents privately; do not "
+                "upload them here."
+            ),
+        }[intent]
+        text = practical + "\n\n" + answer.text
+        if intent in {"flights", "medical"} and admission and not admission.tracking_problem():
+            text += "\n\n" + recorded_deadline_answer(admission, now).text
+        return Answer(text, answer.sources, answer.mode)
     if asks_recorded_deadline(question):
         return recorded_deadline_answer(admission, now)
     if text in {"tell me more", "explain more", "go on", "why", "what does that mean"}:

@@ -1,6 +1,6 @@
 # VisaGuard AI — 0.5.1
 
-Published source: [AJ-7-7/visaguard-ai](https://github.com/AJ-7-7/visaguard-ai), branch `main`, version 0.5.1. Deploy only `cloud_app.py`. Original development history is preserved locally; the public repository contains the audited, sanitized publication history. See the [publication audit](docs/security/publication-audit.md). Streamlit hosting remains pending.
+Published source: [AJ-7-7/visaguard-ai](https://github.com/AJ-7-7/visaguard-ai), branch `main`, version 0.5.1. Deploy only `cloud_app.py`. Original development history is preserved locally; the public repository contains the audited, sanitized publication history. See the [publication audit](docs/security/publication-audit.md). Public classroom app: https://visaguard-ai.streamlit.app/.
 
 Current Phase 5: normal `app.py` starts with blank manual dates and runs privately at http://127.0.0.1:8501. Use `scripts/classroom_demo.py` for a separate fictional classroom demonstration. Date editing, all ten requested chat messages, live Gemini through the UI, and one authorized email verification/reminder were tested. See [current report](FINAL_DELIVERY_REPORT.md).
 
@@ -17,17 +17,17 @@ A privacy-first academic prototype for understanding and tracking a confirmed ad
 
 For a fresh checkout, create a Python 3.13 virtual environment and install requirements.txt (requirements-dev.txt for checks). On macOS/Linux use .venv/bin/python. No credentials or database are needed for manual dates and calendar reminders. The existing .env is never overwritten.
 
-Cloud preparation now uses `cloud_app.py`, server-side secrets and public sending restrictions. See [local/cloud deployment instructions](docs/deployment/streamlit-cloud.md) for HTTPS, Google Sites and smoke-test steps. Preparation is not a completed deployment.
+Cloud preparation now uses `cloud_app.py`, server-side secrets and public sending restrictions. See [local/cloud deployment instructions](docs/deployment/streamlit-cloud.md) for HTTPS, Google Sites and smoke-test steps. The current report distinguishes local checks, cloud acceptance and remaining owner configuration.
 
 ## Current release
 
-- Blank manual onboarding, one confirmed session profile and deterministic countdown; no automatic sample dates.
-- Normal Reminders accepts normalized email and supports an explicitly authorized, loopback-only OTP/test email without a database. Scheduled email remains inactive without validated storage and a worker.
+- Blank manual dates → optional Reminders setup → Overview; deterministic countdown calculations preserved.
+- Normalized email input, schedule previews and matching calendar downloads. Cloud email requires a short-lived, owner-authorized operator grant for one inbox; ordinary public sending stays blocked. Scheduled email remains inactive.
 - Weekly + urgent, daily and important-date preferences; calendar export, pause, stop and deletion.
-- Natural greetings, local deadline answers, temporary conversation history and source-grounded Gemini with privacy-checked public wording.
+- Natural greetings, local deadline answers, practical urgent travel/bond guidance and source-grounded Gemini with privacy-checked public wording.
 - SMS remains disabled. Public classroom simulation uses `scripts/classroom_demo.py` and fictional entries only.
 
-Actual normal-app browser acceptance, Gemini generation and owner-confirmed live email receipt passed. Automated regression: 300 tests. See [delivery report](FINAL_DELIVERY_REPORT.md) for evidence and the single-command private email launcher.
+Actual normal-app browser acceptance, Gemini generation and owner-confirmed live email receipt passed. See the current report for the post-deployment regression results. See [delivery report](FINAL_DELIVERY_REPORT.md) for evidence and the single-command private email launcher.
 
 ## Privacy and limitations
 

@@ -2,11 +2,11 @@
   "product": "VisaGuard AI",
   "version": "0.5.1",
   "updated_on": "2026-11-28",
-  "status": "version051_source_published_cloud_deployment_pending",
-  "publicly_deployed": false,
+  "status": "postdeployment_corrections_tested_publication_in_progress",
+  "publicly_deployed": true,
   "publication_audit": {
     "academic_deployment_approved": true,
-    "feature_changes": false,
+    "feature_changes": true,
     "original_history_publishable": false,
     "reason": "institutional_contact_in_historical_academic_documents",
     "current_documents_redacted": 5,
@@ -17,19 +17,21 @@
     "pushed": true,
     "linux_python313_tests_passed": 300,
     "runtime_pins_linux_resolved_unchanged": 62,
-    "next_action": "Deploy cloud_app.py from main using Python 3.13 and the server-secret template; validate actual HTTPS and Google Sites",
+    "next_action": "Audit and publish corrections from existing sanitized checkout, retaining remote history",
     "repository_url": "https://github.com/AJ-7-7/visaguard-ai",
     "anonymous_access_verified": true
   },
   "deployment": {
     "entry_point": "cloud_app.py",
     "server_secrets_supported": true,
-    "public_scope": "fictional_only_no_live_sends_or_operator_controls",
-    "local_direct_and_iframe_smoke": "passed",
-    "actual_https_and_google_sites_smoke": "pending_publication",
+    "public_scope": "fictional_admissions_public_preview_optional_scoped_operator_email",
+    "local_direct_and_iframe_smoke": "passed_desktop_and_mobile_actual_cloud_entry",
+    "actual_https_and_google_sites_smoke": "updated_build_pending_publication_and_verification",
     "cloud_host_control_review": "required_XSRF_and_usage_telemetry_overrides",
     "scheduled_infrastructure_validated": false,
-    "new_email_sends_this_refinement": 0
+    "new_email_sends_this_refinement": 0,
+    "public_url": "https://visaguard-ai.streamlit.app/",
+    "cloud_email_demo": "mocked_acceptance_passed_owner_secret_configuration_and_live_receipt_pending"
   },
   "real_data_enabled": true,
   "external_ai_enabled": true,
@@ -37,11 +39,11 @@
   "live_generation_tested": true,
   "live_message_delivery_tested": true,
   "tests": {
-    "passed": 300,
+    "passed": 334,
     "failed": 0,
-    "business_logic_statement_coverage_percent": 94.07,
-    "covered_statements": 1729,
-    "total_statements": 1838
+    "business_logic_statement_coverage_percent": 94.37,
+    "covered_statements": 1860,
+    "total_statements": 1971
   },
   "checks": {
     "ruff_lint": "passed",
@@ -127,7 +129,7 @@
   "implementation_checkpoint": "e435f07",
   "git_history_command": "git log --oneline -4",
   "launch_command": ".\\.venv\\Scripts\\python.exe -m streamlit run app.py --server.address=127.0.0.1",
-  "next_action": "Deploy published main/cloud_app.py on Streamlit; configure server secrets and verify HTTPS/Google Sites. Scheduling remains inactive.",
+  "next_action": "Push reviewed update, check actual HTTPS app, then owner configures optional bounded cloud email grant and supplies published Google Sites URL.",
   "external_actions": [
     "resend_sender_and_domain_review",
     "TLS_data_database_and_independent_key_lifecycle",
@@ -144,14 +146,14 @@
     "free_scheduler_timing_not_guaranteed",
     "partial_official_source_access",
     "rtf_word_pagination_not_verified",
-    "remote_linux_CI_not_executed",
     "SMS_disabled_release",
     "actual_email_client_rendering_unverified",
     "continuous_email_scheduling_inactive",
     "arbitrary_recipient_eligibility_unverified",
-    "public_hosting_not_performed",
-    "actual_https_and_google_sites_not_verified",
-    "cloud_platform_overrides_local_XSRF_and_telemetry_settings"
+    "cloud_platform_overrides_local_XSRF_and_telemetry_settings",
+    "updated_cloud_build_verification_pending",
+    "actual_google_sites_not_verified",
+    "new_cloud_email_receipt_not_tested"
   ],
   "sms_enabled": false,
   "source_published": true,

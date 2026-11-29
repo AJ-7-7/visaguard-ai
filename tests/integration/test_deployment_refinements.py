@@ -196,8 +196,10 @@ def test_public_ui_works_without_loopback_or_operator_controls(monkeypatch):
     assert not app.exception and app.date_input(key="deadline_input").value is None
     app.radio(key="navigation").set_value("reminders").run()
     assert not app.exception
-    assert not any(x.key in {"contact_email", "otp_email"} for x in app.text_input)
-    assert not any(b.label in {"Send verification code", "Send test email"} for b in app.button)
+    assert app.text_input(key="contact_email").value == ""
+    assert not any(x.key in {"operator_code", "otp_email"} for x in app.text_input)
+    assert next(b for b in app.button if b.label == "Send verification code").disabled
+    assert not any(b.label == "Send test email" for b in app.button)
     app.session_state["private"].close()
     ui.services.clear()
 

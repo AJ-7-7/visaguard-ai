@@ -105,13 +105,19 @@ def email_document(body: str, management_code: str = "", base_url: str = "") -> 
 
 
 class ResendProvider:
-    def __init__(self, config: Settings, client: httpx.Client | None = None):
+    def __init__(
+        self, config: Settings, client: httpx.Client | None = None, *, demo_authority=None
+    ):
         self.config, self.gate = config, SendGate(config)
+        self.demo_authority = demo_authority
         self.client = client or httpx.Client(timeout=15, follow_redirects=False)
 
     def send(self, destination: str, body: str, key: str, management_code: str = "") -> Delivery:
         destination = normalize_email(destination)
-        self.gate.check("email", destination)
+        if self.demo_authority is not None:
+            self.demo_authority.reserve(destination, key)
+        else:
+            self.gate.check("email", destination)
         if not self.config.resend_key or not self.config.resend_from:
             return Delivery("restricted", category="missing_credentials_or_sender")
         if len(key) > 256 or not re.fullmatch(r"[a-zA-Z0-9:_-]+", key):

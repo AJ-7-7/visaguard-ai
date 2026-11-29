@@ -46,7 +46,12 @@ class GeminiAssistant:
         safe_question = public_question(question)
         # Let the model interpret a safely bounded question against the reviewed corpus;
         # keyword ranking is only the offline fallback, not the model's topic selector.
-        requirements = local.sources[0]["id"] == "visitor-requirements"
+        requirements = local.sources[0]["id"] in {
+            "visitor-requirements",
+            "emergency-extension",
+            "visa-bonds",
+            "departure-recording",
+        }
         context = tuple(load_sources()) if safe_question and not requirements else local.sources
         if any("STALE" in review_label(source, today) for source in context):
             return Answer(fallback.text, local.sources, "Public source summary · review needed")
@@ -109,7 +114,7 @@ class GeminiAssistant:
             ids = {s["id"] for s in context}
             if not set(generated.source_ids) <= ids:
                 raise ValueError("Untrusted citation.")
-            if requirements and "visitor-requirements" not in generated.source_ids:
+            if requirements and local.sources[0]["id"] not in generated.source_ids:
                 raise ValueError("Answer omitted the relevant requirements source.")
             if re.search(
                 r"https?://|www\.|\d{4}-\d{2}-\d{2}|guaranteed|you are (?:legal|illegal)",

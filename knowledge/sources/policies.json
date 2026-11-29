@@ -178,9 +178,14 @@
       "payment",
       "departure",
       "airport",
-      "financial"
+      "financial",
+      "airport",
+      "airports",
+      "losing",
+      "refund",
+      "ports"
     ],
-    "summary": "Some otherwise eligible visitors face a bond determined by a consular officer. The current page lists $10,000, $15,000 or $20,000. Bond holders must use commercial air ports, including CBP preclearance locations. Individual bond terms and official departure records govern cancellation and breach decisions.",
+    "summary": "Visa bond holders must enter and depart through commercial air ports, including CBP preclearance locations; charter, general aviation, land and sea ports are excluded by the current State Department instructions. Check your individual Form I-352 and current official instructions before booking. Timely recorded departure and compliance with the applicable terms govern cancellation and return of the bond. An approved extension may affect the applicable departure date, but merely filing does not establish bond compliance. No refund is guaranteed.",
     "action": "Review your actual bond instructions and the current official page. Pay only when directed by a consular officer using the specified government process.",
     "limitations": "Not every visitor requires a bond. VisaGuard does not decide applicability, collect nationality, process payments or guarantee refunds. A self-reported departure is not government confirmation. Country lists and conditions can change.",
     "review_status": "verified"
@@ -260,5 +265,33 @@
     "action": "Use this historical statistic only with its fiscal year, population and source. It includes departed-late and suspected in-country cases.",
     "limitations": "This is an official secondary citation of DHS data; the direct DHS report was inaccessible. The statistic does not measure accidental or preventable cases, current population, or VisaGuard's effectiveness.",
     "review_status": "verified"
+  },
+  {
+    "id": "emergency-extension",
+    "agency": "DHS / eCFR",
+    "title": "Extraordinary circumstances and late extension requests",
+    "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-214/subpart-A/section-214.1",
+    "reviewed_on": "2026-11-28",
+    "review_status": "verified",
+    "topics": [
+      "medical",
+      "hospital",
+      "hospitalized",
+      "emergency",
+      "extraordinary",
+      "flight",
+      "flights",
+      "cancelled",
+      "canceled",
+      "cancellation",
+      "missed",
+      "urgent",
+      "tomorrow",
+      "late",
+      "extension"
+    ],
+    "summary": "If unexpected events may prevent timely departure, promptly consult USCIS or qualified immigration assistance about an extension. Under 8 CFR 214.1(c)(4), USCIS may excuse a late filing in its discretion when extraordinary circumstances beyond the applicant’s control caused a commensurate delay, status was not otherwise violated, the person remains a bona fide nonimmigrant and is not in removal proceedings. A cancellation or medical emergency does not automatically qualify, grant extra days or change this tracker’s recorded deadline.",
+    "action": "Keep dated cancellation or medical evidence and promptly review USCIS extension instructions.",
+    "limitations": "No automatic grace period or guaranteed exception. A filing does not establish approval or bond compliance. Individual eligibility requires official review."
   }
 ]

@@ -18,8 +18,32 @@ HOSTS = {
     "www.cbp.gov",
     "www.dhs.gov",
     "www.govinfo.gov",
+    "www.ecfr.gov",
 }
 NOTICE = "Educational information, not legal advice. Verify your own official records."
+
+
+def travel_intent(question):
+    """Derive public topics locally, including typos; never forward personal context."""
+    vocabulary = (
+        "flight flights cancelled canceled cancellation missed airport airports "
+        "hospitalized hospital medical emergency depart departure documents boarding "
+        "bond bonds tomorrow urgent"
+    ).split()
+    words = re.findall(r"[a-z]+", question.lower())
+    tokens = set(words)
+    for word in words:
+        if len(word) >= 5:
+            tokens.update(get_close_matches(word, vocabulary, n=1, cutoff=0.78))
+    if tokens & {"hospitalized", "hospital", "medical", "emergency"}:
+        return "medical"
+    if tokens & {"bond", "bonds"}:
+        return "bond"
+    if tokens & {"flight", "flights", "cancelled", "canceled", "cancellation", "missed"}:
+        return "flights"
+    if tokens & {"documents", "boarding"} and tokens & {"departure", "depart", "keep", "after"}:
+        return "documents"
+    return None
 
 
 @dataclass(frozen=True)
@@ -160,6 +184,16 @@ def retrieve(question: str, today: date, classification: str = "B-2") -> Answer:
         reverse=True,
     )
     selected = tuple(source for score, source in ranked[:2] if score > 0)
+    intent = travel_intent(question)
+    focused = {
+        "medical": ("emergency-extension", "extensions-changes"),
+        "flights": ("emergency-extension", "departure-recording"),
+        "bond": ("visa-bonds",),
+        "documents": ("departure-recording",),
+    }
+    if intent:
+        inventory = {s["id"]: s for s in sources}
+        selected = tuple(inventory[key] for key in focused[intent])
     if not selected:
         return Answer(
             "The curated sources do not answer that question reliably. "

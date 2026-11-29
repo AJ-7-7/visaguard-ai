@@ -87,6 +87,9 @@ class PrivateSession:
             diagnostic = self.data.pop("email_diagnostic", None)
             if diagnostic is not None:
                 diagnostic.close()
+            authority = self.data.pop("demo_authority", None)
+            if authority is not None:
+                authority.close()
             self.data.clear()
             if result.complete and self.service:
                 self.service.verifications.clear()

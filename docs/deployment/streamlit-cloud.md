@@ -1,6 +1,6 @@
 # Local and Streamlit Community Cloud deployment
 
-Updated November 28, 2026. Reviewed source is published at https://github.com/AJ-7-7/visaguard-ai on `main`. Local direct/iframe rehearsals passed; HTTPS application deployment and Google Sites publication remain pending.
+Updated November 28, 2026. Existing repository: [AJ-7-7/visaguard-ai](https://github.com/AJ-7-7/visaguard-ai), branch **main**. Existing public app: https://visaguard-ai.streamlit.app/. Deploy **cloud_app.py**, Python **3.13**, with the pinned **requirements.txt**. See [current verification status](../../FINAL_DELIVERY_REPORT.md).
 
 ## Local execution
 
@@ -8,69 +8,80 @@ Updated November 28, 2026. Reviewed source is published at https://github.com/AJ
 .\.venv\Scripts\python.exe -m streamlit run app.py --server.address=127.0.0.1
 ```
 
-The existing `.env` remains local and unchanged. Configuration reads server environment and root-level Streamlit secrets, with local `.env` as fallback. Streamlit promotes root scalar secrets into its process environment; configure each key in one deployment location to avoid conflicting values. Public mode skips `.env` entirely, and the public entry's Python lock cannot be disabled by copied secrets. Missing secrets preserve calendar previews and local summaries. Restart after changing deployment secrets/configuration; provider resources are cached by configuration, not shared between differently configured modes.
+Local `.env` is unchanged. Public `cloud_app.py` skips `.env` and pins public mode independently of copied flags. Do not deploy `app.py`, `scripts/private_email_app.py`, the private launcher or a browser fixture. No database is needed for session dates, schedule previews, calendars or the bounded immediate email demonstration.
 
-The existing `scripts/run_private_app.py --authorize-send --authorize-cost --port 8510` launcher keeps one-off email testing on loopback with a privately entered inbox. Never publish that launcher or `scripts/private_email_app.py` as the cloud entry point. The normal app's private email panel still requires loopback, explicit enablement, consent, recipient authorization and spending authority.
+The existing private launcher remains available for a separately authorized loopback test:
 
-## Community Cloud setup
+```powershell
+.\.venv\Scripts\python.exe scripts\run_private_app.py --authorize-send --authorize-cost --port 8510
+```
 
-1. The reviewed source snapshot is published at [AJ-7-7/visaguard-ai](https://github.com/AJ-7-7/visaguard-ai), branch `main`. **Do not push the original development history:** the publication audit found an instructor email in older academic documents. A separate sanitized snapshot is prepared under `.runtime/publication-0.5.1`, preserving the original history locally. See [the publication audit](../security/publication-audit.md). Do not commit `.env`, populated `.streamlit/secrets.toml`, `.runtime`, real contacts or credentials. The public GitHub repository was created using the owner’s existing local Git authentication.
-2. In Community Cloud select **cloud_app.py**, the desired branch and Python **3.13**. Use the pinned `requirements.txt`. The public entry runs the same UI and pins public mode on the server. It starts with blank manual fictional dates; no scenario is loaded. It does not expose operator email inputs or sends, even if private/live flags are accidentally copied.
-3. In Advanced settings → Secrets, use the root-level keys in [the safe template](../../deployment/secrets.example.toml). Set `PUBLIC_APP_BASE_URL` to the actual `https://YOUR-APP.streamlit.app` origin. Do not upload the local `.env`. Leave private-email, live-send, spending, scheduling and SMS flags false. Do not copy operator recipient hashes, Resend keys or database credentials into the public preview.
-4. For public Gemini use, privately add its API key and confirm free-tier/project eligibility, terms and the intended audience. Only then set `GEMINI_FREE_TIER_CONFIRMED`, `GEMINI_TERMS_ELIGIBLE` and `GEMINI_PUBLIC_AUDIENCE_APPROVED` to true. Otherwise the app uses cited local summaries. The public rate limit remains five generation attempts per minute per process; review provider quotas for the intended audience.
-5. Run the post-deployment checks below before sharing. Review current official policy sources; snapshots older than 30 days stop generation and label the source-review gap.
+## Streamlit settings and complete secrets template
 
-Streamlit stores deployment secrets in the app's private settings; populated secrets files must stay out of Git. [Official Cloud secrets instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management), reviewed November 28, 2026.
+Keep repository **AJ-7-7/visaguard-ai**, branch **main**, entry **cloud_app.py**, Python **3.13** and app URL **visaguard-ai.streamlit.app**. Existing deployments normally update after a main-branch push. If the previous UI remains, use Manage app → Reboot.
+
+The complete root-level TOML is [deployment/secrets.example.toml](../../deployment/secrets.example.toml). Copy its keys into the app's private Settings → Secrets editor, supplying credentials privately. For an existing deployment, **merge missing keys and retain existing working Gemini values**; do not replace them with template blanks. Never upload `.env` or commit populated secrets. Keep `PUBLIC_APP_BASE_URL = "https://visaguard-ai.streamlit.app"`.
+
+Gemini requires the key plus explicit confirmation of free-tier eligibility, provider terms and the public audience. Set the three confirmation flags true only after those checks. Otherwise cited local guidance remains available. Requests contain canonical public questions and reviewed public facts, never traveler dates, addresses or raw conversation text. Public generation remains limited to five attempts per minute per process. Review provider quotas; this is not an unlimited generation service.
+
+Leave `PRIVATE_EMAIL_TEST_ENABLED`, `LIVE_NOTIFICATIONS_ENABLED`, `NOTIFICATION_SPENDING_AUTHORIZED`, `SCHEDULED_DELIVERY_VALIDATED` and `SMS_ENABLED` **false**. These broad flags cannot enable public sending. Ordinary visitors can enter a normalized email and preview the schedule but cannot verify it or send mail. The separate presentation grant below is the only public-entry email exception.
+
+[Official Cloud secrets instructions](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management), reviewed November 28, 2026.
+
+## Optional authorized presentation email
+
+This is an immediate demonstration: one verification email and one verified test reminder, to **one owner-approved inbox**, in a maximum **30-minute UTC window**. It does not schedule future emails. No new live email has been sent during this update; automated tests use mocked Resend responses. Prior private email receipt does not establish cloud delivery.
+
+1. Privately set `RESEND_API_KEY` and `RESEND_FROM` in Cloud Secrets. Use the existing Resend account. A `resend.dev` sender is restricted to the registered account inbox; a verified sender domain is needed for other eligible recipients. An API key alone does not authorize a send or cost. [Official sender restriction](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain).
+2. Immediately before the presentation, explicitly authorize the destination and possible provider cost by running:
+
+   ```powershell
+   .\.venv\Scripts\python.exe scripts\prepare_demo_access.py --authorize-send --authorize-cost
+   ```
+
+   Enter the authorized inbox at the hidden prompt. The helper sends nothing and leaves `.env` unchanged. It creates ignored `.runtime/cloud-demo-settings.toml` (seven `DEMO_*` settings) and `.runtime/presentation-access.txt` (random operator code). It stores the destination hash, not the address. Keep both files private; hashes of email addresses are still sensitive configuration.
+3. Merge those seven generated settings into the private Cloud Secrets editor, preserving the other settings. Saving secrets may restart the app. The window starts when the helper runs, so finish configuration promptly. Never reuse an old grant ID for a new window. A deliberate new authorization uses the helper's `--replace` option.
+4. Open https://visaguard-ai.streamlit.app/?view=presentation directly. Enter the private operator code from `presentation-access.txt` in the password field. There is no operator link in ordinary navigation and no token in the URL. Configure fictional admission dates if needed, opt into email, enter the approved inbox, give consent and request the code. Enter the received OTP in **that same session**. Verify, explicitly request the test reminder, and independently confirm it arrived. Date/day details are off by default and must be opted into in Advanced settings.
+5. Afterward use Privacy → Delete my data (or confirm departure), and set `DEMO_EMAIL_ENABLED = false` in Cloud Secrets. Clear the expired grant settings when no longer needed. Locally remove the private helper files when the owner no longer needs them. Delivered email cannot be recalled.
+
+The server validates the operator hash, recipient hash, consent, current window and OTP. Operator attempts are bounded to five per minute per process; OTP guesses to five per grant/process; proof expires in ten minutes. A process-wide lock consumes each of the two send attempts before network I/O, including failure. Changing browser sessions or deleting data does not reset that budget. No automatic retry occurs.
+
+Across restarts/replicas, the two fixed grant-specific Resend idempotency keys bound provider submissions to one verification and one reminder. Resend documents 24-hour key retention, longer than the entire 30-minute grant. Restart loses verification proof; a newly generated OTP normally conflicts with the earlier payload and is rejected, rather than causing another delivery. Recovery requires deliberate owner provisioning of a new grant. This relies on the existing provider's idempotency contract; it is not a new durable database or a guarantee of recipient delivery. [Resend idempotency documentation](https://resend.com/docs/dashboard/emails/idempotency-keys), reviewed November 28, 2026.
 
 ## Direct HTTPS and Google Sites
 
-The app uses relative Streamlit navigation and WebSockets. Shared configuration no longer forces a localhost bind. The repository requests `enableCORS=true` and `enableXsrfProtection=true`; embedding is not a reason to disable either locally or on a configurable host.
+Open the direct app first. In Google Sites use Insert → Embed with **https://visaguard-ai.streamlit.app/?embed=true**. Allow approximately 1,000 px height initially and test mobile scrolling. A direct-app link may be placed on the surrounding presentation; the app's former Open in New Tab control has been removed. Separate browser tabs may have separate blank sessions.
 
-**Managed-host limitation:** Community Cloud documents overrides including `enableXsrfProtection=false` and `gatherUsageStats=true`, regardless of repository settings. Do not claim the hosted app retains local XSRF/telemetry settings. Review the effective platform controls before sharing; this prepared entry is restricted to a fictional public preview with no live sends or persistent personal records. Sensitive/private operation remains outside that deployment. [Official Community Cloud limitations](https://docs.streamlit.io/deploy/streamlit-community-cloud/status), reviewed November 28, 2026.
+The app uses relative navigation and WebSockets. Keep local CORS/XSRF protections enabled. Community Cloud documents overrides including `enableXsrfProtection=false` and `gatherUsageStats=true`; repository settings cannot guarantee otherwise. Admission records remain fictional-only on this classroom prototype, temporary cloud contact processing is operator restricted, and no persistent personal records are enabled. Review effective host controls before handling any sensitive information. [Cloud limitations](https://docs.streamlit.io/deploy/streamlit-community-cloud/status), reviewed November 28, 2026.
 
-First open the deployed HTTPS app directly. For Google Sites, choose Insert → Embed and use `https://YOUR-APP.streamlit.app/?embed=true`, or its equivalent iframe embed. Allocate sufficient height (about 1,000 px initially) and check mobile scrolling. Include a direct-app link. The configured app origin also provides an “Open VisaGuard in a new tab” link; a new tab may start a separate blank session.
-
-Community Cloud officially supports embedding public apps with `?embed=true`; private-app embedding is not supported. Google Sites can embed a supplied website URL. Actual Google Sites framing, browser cookie restrictions and the final HTTPS host still need verification after publication. [Streamlit embedding](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app/embed-your-app), [Google Sites instructions](https://support.google.com/sites/answer/90569), reviewed November 28, 2026.
+A generic iframe rehearsal does not establish acceptance in a specific published Google Site or every browser's cookie settings. The published Google Sites URL has not been supplied. [Streamlit embedding](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app/embed-your-app), [Google Sites embedding](https://support.google.com/sites/answer/90569), reviewed November 28, 2026.
 
 ## URL and localhost audit
 
-| Area | Result |
-| --- | --- |
-| Shared `.streamlit/config.toml` | Removed fixed loopback bind; retained CORS/XSRF, theme, telemetry-off and sanitized errors |
-| `cloud_app.py` / ordinary UI | Public startup no longer blocked by an app-wide loopback check |
-| Operator launcher/page and email panel | Explicit loopback restriction retained; public mode blocks both UI and provider send gate |
-| Configuration | Server environment / `st.secrets` supported; no cloud `.env` dependency; no secrets in query parameters |
-| Public app links | `PUBLIC_APP_BASE_URL` accepts an explicit HTTPS DNS origin, rejects local/IP hosts, credentials, paths, queries and fragments; never inferred from a request Host header |
-| Verification | Existing six-digit OTP entry remains; no token-bearing verification link or automatic verification on GET |
-| Management/unsubscribe | Email may link to `/?view=manage`; the visitor must enter the separate private capability code. `view=unsubscribe` is navigation only, never deletion. One-off messages use `/?view=reminders` when an applicable public origin is configured |
-| Callback URLs | No OAuth callback, magic-link endpoint or Resend webhook is implemented; provider delivery status remains a server-side API check |
-| Provider URLs | Gemini/Resend endpoints are external provider constants, independent of the application origin |
-| Old browser fixtures | Local ports remain only in historical/test scripts; never use a fixture as a deployment entry |
-| New smoke script | `--url` accepts the actual HTTPS origin; HTTP is permitted only for local rehearsals |
+- Shared Streamlit configuration does not force localhost. Private execution/testing retains its loopback restriction. Public presentation access is protected by separate server-only secrets, not a loopback check.
+- `PUBLIC_APP_BASE_URL` accepts an explicit HTTPS DNS origin, rejects local/IP hosts, credentials, paths, queries and fragments, and is never derived from a request Host header.
+- Verification uses in-session OTP entry. No verification token or contact is placed in a URL. Presentation access likewise requires password entry; visiting a link grants nothing.
+- Reminder/management/unsubscribe URLs contain navigation only. Persistent management requires its separate scoped capability and backing store; that infrastructure is not enabled here. No automatic deletion or verification on GET.
+- No OAuth callback, magic-link endpoint or Resend webhook is implemented. Provider endpoints are independent of the app origin. No localhost URLs are used for cloud messaging.
+- Public demo Resend credentials and enablement read only Streamlit server secrets. Local environment flags cannot silently enable this capability.
 
-A configured link does not enable verification or scheduled delivery in the public preview. For future persistent reminders the base URL must point to the approved application backed by the same store. Do not direct a private one-off OTP to a public session: enter its code in the original private tab. No email, OTP, record ID or bearer capability is put into a URL.
+## Acceptance checks
 
-## Deployment smoke checks
-
-Install development requirements locally and a Playwright Chromium browser (`python -m playwright install chromium`), or pass `--browser` with an existing Edge/Chromium executable. The smoke script uses fictional dates and never sends email.
+Install development requirements and a Playwright Chromium browser, or supply `--browser` with an installed Edge/Chromium executable. The smoke script enters fictional dates, exercises onboarding, all three frequencies, ICS downloads, email normalization/restrictions, ten guidance questions, countdown/navigation, isolated sessions and deletion. It never sends email. Guidance uses the deployment's approved AI configuration; `--live-ai` additionally requires observed Gemini generation.
 
 ```powershell
-# Public HTTPS: countdown, labels, navigation, session isolation, SMS lock, mobile and deletion
-.\.venv\Scripts\python.exe scripts\deployment_smoke.py --url https://YOUR-APP.streamlit.app --expect-public
-# After public AI audience/terms/cost eligibility is approved: one public-topic generation
-.\.venv\Scripts\python.exe scripts\deployment_smoke.py --url https://YOUR-APP.streamlit.app --expect-public --live-ai
-# Frame behavior at the deployed origin
-.\.venv\Scripts\python.exe scripts\deployment_smoke.py --url https://YOUR-APP.streamlit.app --expect-public --embed
-# Actual published Google Sites page, including its iframe/nested frame loading
-.\.venv\Scripts\python.exe scripts\deployment_smoke.py --url https://YOUR-APP.streamlit.app --expect-public --embed-page-url https://sites.google.com/view/YOUR-SITE
-# Configuration states only; run in the intended private environment, never publish diagnostics
-.\.venv\Scripts\python.exe scripts\provider_check.py
+.\.venv\Scripts\python.exe scripts\deployment_smoke.py --url https://visaguard-ai.streamlit.app --expect-public --live-ai
+.\.venv\Scripts\python.exe scripts\deployment_smoke.py --url https://visaguard-ai.streamlit.app --expect-public --embed --mobile
+# Once the presentation has been published:
+.\.venv\Scripts\python.exe scripts\deployment_smoke.py --url https://visaguard-ai.streamlit.app --expect-public --embed-page-url https://sites.google.com/view/YOUR-SITE
 ```
 
-For an authorized delivery rehearsal, separately run the existing private app launcher with explicit send/cost flags and a hidden authorized inbox. Verify receipt of the OTP, enter it in that private session, send at most one test reminder and confirm receipt separately from API acceptance. Clear the contact afterward. This is an operator acceptance step, never an automated regression send. The Phase 5 authorized inbox delivery remains verified; no new email was sent during these refinements.
+Calendar events use the selected frequency, delivery time and time zone (including DST), with one alarm per planned reminder and a separate non-alerting recorded-deadline marker. Import behavior and notification permissions are controlled by Google Calendar, Apple Calendar, Outlook or the chosen calendar application. Re-importing a separately downloaded file may create additional copies; remove the old import before replacing a plan. Deleting app data cannot delete imported events.
 
-## Scheduling and remaining gates
+## Scheduling and publication boundaries
 
-Immediate verification/test email is separate from future scheduled delivery. Scheduling remains inactive until independent encrypted PostgreSQL/key storage, scoped access, retention/deletion under concurrency, backup/key destruction and a worker are validated. Only after that evidence exists may the owner set `SCHEDULED_DELIVERY_VALIDATED=true` in the controlled app/worker, along with the existing send, spending and recipient gates. The checked-in worker workflow now passes that validation flag and the application base URL. It has not run remotely. Public mode always rejects live delivery regardless of these flags.
+Schedule preview, immediate test email, calendar export and continuous background email are four different capabilities. The first three are implemented; actual cloud email requires the owner setup/receipt check above. **Continuous email scheduling is inactive**, with no new database or worker introduced. Keep its flag false. SMS remains disabled and greyed out.
 
-Cloud sleeps/restarts can discard session memory and interrupt timers; there is no background-delivery guarantee. An independent worker must enforce persistent expiry. Browser tab state is cleared on the next interaction after expiry; application session cleanup remains the existing inactivity mechanism. See [provider and worker requirements](providers-and-worker.md). Publication auditing passed all 300 tests in a fresh Python 3.13 Linux container and resolved all runtime pins for manylinux 2.28. Actual Community Cloud execution, HTTPS/Google Sites acceptance and any persistent scheduling remain deployment gates, not completed work.
+Cloud sleep/restart can discard all session state; no timer or future-delivery guarantee is made. The existing independent storage/worker validation gates remain applicable only to a future separately approved deployment. Session inactivity cleanup runs every minute while the process lives and on the next interaction; exported/provider copies are outside deletion.
+
+Push only from the existing sanitized publication checkout `.runtime/publication-0.5.1`. Preserve its public history and the original local history. The original development history contains an institutional contact in old academic files and must not be pushed. Follow [publication audit boundaries](../security/publication-audit.md); never copy `.env`, populated secrets, runtime files or private contact data.

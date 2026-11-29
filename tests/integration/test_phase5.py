@@ -33,6 +33,8 @@ def test_normal_manual_profile_and_deletion(monkeypatch):
     app.date_input(key="deadline_input").set_value(today + timedelta(days=90)).run()
     app.checkbox(key="date_confirmation").check().run()
     button(app, "Save my stay").click().run()
+    assert app.radio(key="navigation").value == "reminders"
+    button(app, "Skip for now").click().run()
     assert app.radio(key="navigation").value == "overview"
     assert not app.session_state["private"].data["admission"].synthetic
     app.radio(key="navigation").set_value("reminders").run()

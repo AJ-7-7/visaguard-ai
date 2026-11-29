@@ -1,4 +1,4 @@
-# Data inventory — Phase 5
+# Data inventory — post-deployment corrections
 
 | Data | Purpose and location | Protection and lifetime |
 | --- | --- | --- |
@@ -18,6 +18,9 @@
 | Legacy phone/SMS state | Not collected in the current UI | Removed on access/maintenance; no new SMS jobs or provider calls; reusable parser metadata contains no contacts |
 | Future SMS adapter attempt cache | Offline compatibility tests only in this release | No live SMS requests; record-associated cache entries cleared on cleanup/deletion |
 | Private one-off email contact/code digest/provider ID | Explicitly authorized loopback session, including normal Reminders | RAM only, maximum one code and one verified reminder, ten-minute proof window; cleared on change, stop, expiry or deletion; no database, log or report destination |
+| Cloud presentation contact and OTP digest | Owner-authorized immediate verification/test email | Session RAM only; ten-minute proof, 30-minute maximum grant; cleared on change, stop, expiry or deletion |
+| Presentation operator/destination hashes, grant ID and UTC window | Private Streamlit Secrets; helper output only in ignored .runtime | No raw inbox in helper files; protect hashes; never publish operator code; owner explicitly provisions each grant |
+| Presentation attempt budget | Process-wide purpose/attempt counters and fixed provider idempotency keys | No contact in counters/keys; deletion does not reset budget; Resend retains keys for 24 hours, exceeding the 30-minute grant |
 | Sanitized diagnostic states | Local report of configuration, HTTP status and fixed error category | No credentials, raw error text, message ID, destination or destination hash; does not establish delivery |
 | Authorized destination hashes | Server configuration | Protect as private configuration; hashes do not anonymize guessable addresses/numbers |
 | API keys and database URLs | Server-only configuration | `.env`/deployment secrets, gitignored; never printed, committed or included in screenshots |
@@ -30,4 +33,4 @@ Verification request counters survive stopping/changing email until record expir
 
 Ordinary manual admission profiles and calendar preferences stay in private session RAM. SQLite-backed stores reject non-synthetic admissions on create and update; the legacy synthetic store also rejects them. The normal app never initializes a scenario.
 
-The prepared public Cloud entry permits fictional admission records only, skips local `.env`, and blocks live sends at both UI and provider boundaries. B-1/B-2 personalization is appended locally; changing the admission class does not change the outbound Gemini request. Host telemetry/security overrides and publication checks are documented in the [Cloud guide](docs/deployment/streamlit-cloud.md).
+The public Cloud entry permits fictional admission records only and skips local `.env`. Ordinary public sends are blocked at both UI and provider boundaries; the explicit server-secret presentation grant permits only one approved inbox and two immediate messages after operator authorization, consent and OTP verification. No new persistent store is introduced. B-1/B-2 personalization is appended locally; changing the admission class does not change the outbound Gemini request. Host telemetry/security overrides and publication checks are documented in the [Cloud guide](docs/deployment/streamlit-cloud.md).

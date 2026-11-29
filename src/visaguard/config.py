@@ -24,6 +24,13 @@ class Settings:
     scheduled_delivery_validated: bool = False
     classroom_demo: bool = False
     private_email_enabled: bool = False
+    demo_email_enabled: bool = False
+    demo_email_spending: bool = False
+    demo_operator_hash: str = ""
+    demo_grant_id: str = ""
+    demo_starts_at: str = ""
+    demo_expires_at: str = ""
+    demo_destination_hash: str = ""
     sms_enabled: bool = False
     gemini_key: str = ""
     gemini_model: str = "gemini-3.5-flash-lite"
@@ -136,6 +143,10 @@ def settings(
     def yes(key):
         return get(key).lower() == "true"
 
+    def cloud(key):
+        # Cloud email authority and provider credentials come only from server secrets.
+        return str(supplied.get(key) or "").strip()
+
     return Settings(
         public_mode=public or yes("VISAGUARD_PUBLIC_MODE"),
         public_app_base_url=public_base_url(get("PUBLIC_APP_BASE_URL")),
@@ -143,13 +154,20 @@ def settings(
         scheduled_delivery_validated=yes("SCHEDULED_DELIVERY_VALIDATED"),
         classroom_demo=yes("VISAGUARD_CLASSROOM_DEMO"),
         private_email_enabled=yes("PRIVATE_EMAIL_TEST_ENABLED"),
+        demo_email_enabled=cloud("DEMO_EMAIL_ENABLED").lower() == "true",
+        demo_email_spending=cloud("DEMO_EMAIL_SPENDING_AUTHORIZED").lower() == "true",
+        demo_operator_hash=cloud("DEMO_OPERATOR_TOKEN_SHA256"),
+        demo_grant_id=cloud("DEMO_EMAIL_GRANT_ID"),
+        demo_starts_at=cloud("DEMO_EMAIL_STARTS_AT"),
+        demo_expires_at=cloud("DEMO_EMAIL_EXPIRES_AT"),
+        demo_destination_hash=cloud("DEMO_EMAIL_DESTINATION_SHA256"),
         sms_enabled=yes("SMS_ENABLED"),
         gemini_key=get("GEMINI_API_KEY"),
         gemini_model=get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
         gemini_free_confirmed=yes("GEMINI_FREE_TIER_CONFIRMED"),
         gemini_terms_confirmed=yes("GEMINI_TERMS_ELIGIBLE"),
-        resend_key=get("RESEND_API_KEY"),
-        resend_from=get("RESEND_FROM"),
+        resend_key=cloud("RESEND_API_KEY") if public else get("RESEND_API_KEY"),
+        resend_from=cloud("RESEND_FROM") if public else get("RESEND_FROM"),
         sms_provider=get("SMS_PROVIDER", "none").lower(),
         textbelt_key=get("TEXTBELT_API_KEY"),
         textbelt_regions=frozenset(
