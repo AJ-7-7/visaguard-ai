@@ -321,6 +321,29 @@ def conversation_answer(
             answer.mode,
         )
 
+    # Explain visa expiration separately from personal deadline calculations.
+    date_words = set(text.split())
+
+    if (
+        date_words & {"expiration", "expiry", "expires", "expire"}
+        and date_words & {"deadline", "stay", "departure", "leave", "admission"}
+        and not date_words & {"extension", "extend", "renew", "pending"}
+    ):
+        sources = tuple(
+            source for source in load_sources() if source["id"] in {"visa-validity", "i94-record"}
+        )
+
+        return Answer(
+            "Your visa expiration date is not necessarily your departure "
+            "deadline. Your authorized stay is based on your latest "
+            "applicable official admission record.\n\n"
+            "Visit the [official CBP I-94 website](https://i94.cbp.dhs.gov/) "
+            "and select Get Most Recent I-94. Look for the Admit Until Date "
+            "and enter it under My stay in VisaGuard AI. "
+            "Do not use your visa expiration date as your stay deadline.",
+            sources,
+            "VisaGuard assistant · application guidance",
+        )
     # Private countdown questions remain deterministic.
 
     if asks_recorded_deadline(question):
