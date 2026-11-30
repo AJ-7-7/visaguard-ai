@@ -253,6 +253,73 @@ def conversation_answer(
             "VisaGuard assistant",
         )
 
+    # Resolve short conversational follow-ups using reviewed public topics.
+    followup_words = set(text.split())
+
+    question_words = {
+        "eligible",
+        "eligibility",
+        "qualify",
+        "qualified",
+        "apply",
+        "requirements",
+        "criteria",
+        "documents",
+        "cost",
+        "fees",
+        "allowed",
+        "permitted",
+    }
+
+    topic_words = {
+        "visa",
+        "extension",
+        "extend",
+        "stay",
+        "bond",
+        "refund",
+        "work",
+        "study",
+        "departure",
+        "admission",
+        "renewal",
+        "renew",
+        "status",
+        "i94",
+        "flight",
+        "reminder",
+        "reminders",
+        "calendar",
+        "email",
+    }
+
+    if (
+        len(text.split()) <= 12
+        and followup_words & question_words
+        and not followup_words & topic_words
+        and safe_public_question(question)
+    ):
+        previous = history[-1].get("answer") if history else None
+
+        if previous and previous.sources:
+            previous_question = safe_public_question(history[-1].get("question", ""))
+
+            if previous_question:
+                return ai.answer(
+                    previous_question + "; " + safe_public_question(question),
+                    now.date(),
+                    language,
+                    more,
+                )
+
+        return Answer(
+            "Could you clarify what you are asking about? "
+            "For example, a visitor visa, an extension of stay, "
+            "visa bond requirements, work or study restrictions?",
+            (),
+            "VisaGuard assistant · clarification needed",
+        )
+
     if guidance := app_help(question, now.date()):
         return guidance
 

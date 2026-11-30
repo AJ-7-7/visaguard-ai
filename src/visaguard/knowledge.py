@@ -259,6 +259,18 @@ PUBLIC_TERMS = frozenset(
         "case pending denied refusal notice reason reasons approval decision "
         "doesnt dont cant wont isnt arent didnt havent shouldnt couldnt whats wheres "
         "howto correct accurate accrual unlawful presence admission status eligibility "
+        "know knowing knew known qualify qualifies qualified qualification qualifications "
+        "eligible eligibility ineligible determine determines determining assessment assess "
+        "criteria criterion meet meets meeting satisfy satisfies satisfied "
+        "consider considering considered consider qualifies qualify suitable suitability "
+        "request requesting requested submit submitting submitted submission "
+        "understand understanding wonder wondering think thinking thought "
+        "able unable opportunity chance chances affect affects affected "
+        "depend depends depending matter matters concern concerns concerned "
+        "continue continuing continued complete completing completed "
+        "necessary necessity possibility possibilities allowed permission "
+        "expiry expire expiration expired valid validity "
+        "one two three four five seven eight nine ten "
         "six months month years year week weeks days hours date dates"
     ).split()
 )
