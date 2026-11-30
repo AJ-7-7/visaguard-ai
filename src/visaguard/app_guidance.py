@@ -44,7 +44,7 @@ def app_help(question, today):
         or "i 94" in text
     )
     app = bool(words & {"app", "visaguard", "tracker", "calculator", "dashboard"}) or (
-        "my stay" in text
+        "my stay" in text and bool(words & {"open", "enter", "edit", "save", "update", "click"})
     )
     policy = bool(
         words

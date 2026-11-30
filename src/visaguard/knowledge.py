@@ -272,6 +272,22 @@ PUBLIC_TERMS = frozenset(
         "expiry expire expiration expired valid validity "
         "one two three four five seven eight nine ten "
         "six months month years year week weeks days hours date dates"
+        "united states canada mexico abroad overseas domestic international "
+        "remote remotely employer employers employee employees "
+        "forfeit forfeited forfeiture protect protects protected protection "
+        "immediately become becomes becoming overstayer overstaying "
+        "new old existing another renewed replacement "
+        "respond responded responding gets getting "
+        "extra additional automatically automatic "
+        "simply simpler simplify clarification clarify "
+        "notify notifying notified authorities authority "
+        "clicking report reporting reported "
+        "conflict conflicting discrepancy discrepancies "
+        "specific duration indefinite admitted "
+        "evidence supporting documentation supporting "
+        "didnt doesnt isnt wasnt idk gotta "
+        "maintain maintaining maintained violation violated "
+        "unable cannot could possible impossible "
     ).split()
 )
 
@@ -292,6 +308,16 @@ PUBLIC_TYPOS = {
     "deparature": "departure",
     "remaing": "remaining",
     "recieve": "receive",
+    "viza": "visa",
+    "expird": "expired",
+    "kno": "know",
+    "eligble": "eligible",
+    "extnd": "extend",
+    "extenshun": "extension",
+    "deadine": "deadline",
+    "overstya": "overstay",
+    "pasport": "passport",
+    "eligibile": "eligible",
 }
 
 

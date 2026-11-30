@@ -94,13 +94,19 @@ def asks_recorded_deadline(question: str) -> bool:
 
     if re.search(
         r"\b(?:extension|extend|renew|apply|application|"
-        r"denied|overstay|change|modify)\b",
+        r"denied|overstay|overstaying|change|modify|"
+        r"submitted|filing|filed|pending|responded|"
+        r"stolen|lost|passport|hospitalized|"
+        r"cancelled|canceled|bond|refund|"
+        r"eligible|eligibility|qualify|forfeited)\b",
         raw,
     ):
         return False
 
     patterns = (
-        r"\bmy (?:recorded |departure |admission )?deadline\b",
+        r"^(?:please )?(?:what is|when is|tell me|show me) "
+        r"my (?:recorded |departure |admission )?deadline$",
+        r"^my (?:recorded |departure |admission )?deadline$",
         r"\bwhen(?: \w+){0,4} i (?:leave|depart|return|exit)\b",
         r"\bhow many days (?:do i have|are left|remain)\b",
         r"\bwhat (?:date|day)\b.*\b(?:leave|depart|exit|return|be out)\b",
@@ -299,18 +305,22 @@ def conversation_answer(
         and not followup_words & topic_words
         and safe_public_question(question)
     ):
-        previous = history[-1].get("answer") if history else None
+        for turn in reversed(history[-6:]):
+            previous = turn.get("answer")
+            previous_question = safe_public_question(turn.get("question", ""))
 
-        if previous and previous.sources:
-            previous_question = safe_public_question(history[-1].get("question", ""))
+            if not previous or not previous.sources or not previous_question:
+                continue
 
-            if previous_question:
-                return ai.answer(
-                    previous_question + "; " + safe_public_question(question),
-                    now.date(),
-                    language,
-                    more,
-                )
+            if not set(previous_question.split()) & topic_words:
+                continue
+
+            return ai.answer(
+                previous_question + "; " + safe_public_question(question),
+                now.date(),
+                language,
+                more,
+            )
 
         return Answer(
             "Could you clarify what you are asking about? "
